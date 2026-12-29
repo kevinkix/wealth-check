@@ -1,5 +1,5 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290914';
-import {makeOrb,PAL,palette} from './orb.js?v=2612290914';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290922';
+import {makeOrb,PAL,palette} from './orb.js?v=2612290922';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -26,7 +26,7 @@ async function load(){await Promise.race([fresh(),wait(2500)]);const pics=['gyfp
  $$('.w img,.rel,.scene img,.player img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290914');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290922');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -43,10 +43,10 @@ const TURN=['sunrise','ocean','rose','aurora','gold','violet','pearl'];
 function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L.T,k=st.o.look;if(!el){if(!fl){T.y=-420;T.r=60}return}
  const b=rect(el),m=el.dataset.m,h=Math.max(Math.min(b.w,b.h)/2,46);T.x=b.x;T.y=b.y;const col=st.o.colour==='rotate'?(m==='q'?TURN[st.q%TURN.length]:'sunrise'):st.o.colour,v=demo??(m==='q'?drag??st.a[st.q]:m==='arena'?3:2.6),e=v==null?.42:v/4,z=m==='arena'?Math.min(h*.40,54*dims.u*dims.s):h*(.44+.54*e)*.94;T.v=e;
  if(k==='glass'){T.pv=v==null?.5:e;T.r=z;T.pal=col;const u=dims.u*dims.s; // close to the words, so that when it swells it comes a little in front of them
-  T.s=m==='q'&&st.fin?.58:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
-  if(m==='q'&&st.fin)T.pal='gold'}
+  T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
+  if(m==='q'&&st.fin)T.pal='pearl'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290914');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290922');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -62,16 +62,18 @@ function floatWords(txt,dots,from){const w=$('#flw');w.textContent='';w.setAttri
  if(dots)w.insertAdjacentHTML('beforeend',`<div class="sd" aria-hidden="true">${W.map((x,i)=>`<i style="--c:${x.c};animation-delay:${i*.13}s"></i>`).join('')}</div>`);const L=[...w.querySelectorAll('span span,.sd i')];
  L.forEach((e,i)=>{e.animate([{opacity:0,transform:'translateY(.35em)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:620,delay:from+i*20,easing:ease,fill:'both'});});return L}
 const sinkWords=()=>fl.L.forEach((e,i)=>e.animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateY(-.45em) scale(.88)',filter:'blur(8px)'}],{duration:240,delay:i*6,easing:'ease-in',fill:'both'}));
-function flood(txt,mid,last){if(calm||!live()){mid();return}clearTimeout(auto);letGo();const L=live();fl={t:performance.now(),r:L.N.r,x:L.N.x,y:L.N.y,mid,step:0,last};app.dataset.fl=1;kick(1);fl.L=floatWords(txt,true,EXP*.62)}
-// The last water moment waits. The button sends the water sliding away, and the result is under it.
-$('#fgo').onclick=()=>{if(!fl||!fl.last||fl.step!==1)return;const b=$('#fgo');b.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(40px) scale(.94)'}],{duration:260,easing:'ease-in'}).onfinish=()=>b.hidden=true;sinkWords();kick(1);const f=fl;setTimeout(()=>{if(fl!==f)return;fl.step=3;fl.t=performance.now();fl.mid()},230)};
+function flood(txt,mid,last){if(calm||!live()){mid();return}clearTimeout(auto);letGo();const L=live();fl={t:performance.now(),r:L.N.r,x:L.N.x,y:L.N.y,mid,step:0,last};app.dataset.fl=1;if(last&&st.o.look==='glass')app.dataset.lt=1;kick(1);fl.L=floatWords(txt,true,EXP*.62)}
 function wave(now){const L=live(),H=dims.h*dims.s,far=1.36*Math.hypot(Math.max(fl.x,390-fl.x),Math.max(fl.y,H-fl.y)),t=now-fl.t,N=L.N,T=L.T;
  if(fl.step===0){const p=Math.min(1,t/EXP),e=p<.16?0:Math.pow((p-.16)/.84,1.55),dip=1-.09*Math.sin(Math.min(1,p/.16)*Math.PI);N.r=fl.r*dip*Math.pow(far/fl.r,e);N.f=Math.pow(p,2);N.x=fl.x;N.y=fl.y;N.j=Math.max(N.j,.5*p);if(p===1){fl.step=1;fl.t=now;if(!fl.last)fl.mid()}}
  else if(fl.step===1){N.r=far;N.f=1;N.j=.45;
-  if(fl.last){if(!fl.out&&(t>HOLD+350||fl.skip)){fl.out=now;sinkWords()}if(fl.out&&!fl.ready&&now-fl.out>420){fl.ready=true;const n=$('#nm').value.trim().split(' ')[0],b=$('#fgo');fl.L=floatWords(n&&n.length<11?`${n}, your wealth map is complete`:'Your wealth map is complete',false,0);b.hidden=false;b.animate([{opacity:0,transform:'translateY(70px) scale(.9)'},{opacity:1,transform:'none'}],{duration:900,delay:520,easing:spring,fill:'backwards'})}}
+  if(fl.last){if(!fl.out&&(t>HOLD+350||fl.skip)){fl.out=now;fl.skip=false;sinkWords()}
+   if(fl.out&&!fl.ready&&now-fl.out>400){fl.ready=now;fl.skip=false;const n=$('#nm').value.trim().split(' ')[0];fl.L=floatWords(n&&n.length<11?`${n}, your wealth map is complete`:'Your wealth map is complete',false,0)}
+   if(fl.ready&&!fl.gone&&(now-fl.ready>2100||fl.skip)){fl.gone=now;sinkWords()}if(fl.gone&&now-fl.gone>300){fl.step=3;fl.t=now;fl.mid()}}
   else{if((t>HOLD-330||fl.skip)&&!fl.out){fl.out=now;sinkWords()}if(fl.out&&now-fl.out>330){fl.step=2;fl.t=now}}}
- else if(fl.step===3){const p=Math.min(1,t/1250),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;N.r=far*(1-.10*e);N.x=T.x=fl.x;N.y=T.y=lerp(fl.y,H+far*1.18,e);N.j=.55;N.f=st.o.look==='ink'?1-p:1-.5*e;if(p>.52&&fl.after){fl.after();fl.after=null}
-  if(p===1){fl=null;N.f=0;N.s=T.s=0;N.r=T.r=60;N.y=T.y=-420;delete app.dataset.fl;$('#flw').textContent='';cut(null)}}
+ // The pearl gathers in the middle of the chart, rests there for a moment, and the web grows out of it
+ else if(fl.step===3){const c=rect($('#chart')),k=dims.u*dims.s,A=1150,B=820,R1=58*k,p=Math.min(1,t/A),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,q=Math.min(1,Math.max(0,(t-A)/B)),w=q*q*(3-2*q);
+  N.r=q>0?R1*(1+.10*Math.sin(Math.min(1,q*2.4)*Math.PI))*(1-w)+3*w:far*Math.pow(R1/far,e);N.x=T.x=lerp(fl.x,c.x,e);N.y=T.y=lerp(fl.y,c.y,e);N.f=1-e;N.j=Math.max(N.j,.42*(1-q));if(p>.9&&fl.after){fl.after();fl.after=null}
+  if(q===1){fl=null;N.f=0;N.s=T.s=N.l=T.l=0;N.r=T.r=60;N.y=T.y=-420;delete app.dataset.fl;delete app.dataset.lt;$('#flw').textContent='';cut(null)}}
  else{const p=Math.min(1,t/BACK),e=p*p*(3-2*p)*.55+(1-Math.pow(1-p,2.4))*.45,end=st.s==='result',c=end?rect($('#chart')):null,tx=end?c.x:T.x,ty=end?c.y:T.y,tr=end?4:Math.max(T.r,20);N.r=far*Math.pow(tr/far,e);N.f=1-p;N.x=lerp(fl.x,tx,e);N.y=lerp(fl.y,ty,e);if(p>.80&&fl.after){fl.after();fl.after=null}
   if(p===1){fl=null;N.f=0;N.j=Math.max(N.j,.4);delete app.dataset.fl;$('#flw').textContent='';if(end){N.y=T.y=-420}cut(null)}}
  if(fl){T.r=N.r;if(st.s==='result'||fl.step!==2){T.x=N.x;T.y=N.y}}}
@@ -147,7 +149,7 @@ function spinArena(now){const ad=Math.min(.05,(now-arT)/1000);arT=now;arB*=Math.
  else{let p='';for(let i=0;i<=72;i++){const a=i/72*TAU,r=L.edge(a)*k;p+=`,${(ox+Math.sin(a)*r).toFixed(1)}px ${(oy-Math.cos(a)*r).toFixed(1)}px`}B.style.webkitMaskImage=B.style.maskImage='none';B.style.clipPath=`polygon(evenodd,-300px -300px,3000px -300px,3000px 3000px,-300px 3000px,-300px -300px${p},-300px -300px)`}}
 
 /* ---------- Moving between pages ---------- */
-function go(s){const old=st.s;if(s==='join')st.from=old==='result'?'result':'title';st.s=s;app.dataset.at=s;clearTimeout(auto);stopTeach();$('#more').hidden=true;$('#sheet').hidden=true;if(s!=='q'&&!(fl&&s==='result'))unfin();else st.fin=st.fin&&s==='q';if(fl&&s!=='result'){fl=null;delete app.dataset.fl;$('#flw').textContent='';if(orb)orb.N.f=0}cut(null);dim(null);
+function go(s){const old=st.s;if(s==='join')st.from=old==='result'?'result':'title';st.s=s;app.dataset.at=s;clearTimeout(auto);stopTeach();$('#more').hidden=true;$('#sheet').hidden=true;if(s!=='q'&&!(fl&&s==='result'))unfin();else st.fin=st.fin&&s==='q';if(fl&&s!=='result'){fl=null;delete app.dataset.fl;$('#flw').textContent='';if(orb){orb.N.f=orb.N.s=orb.T.s=orb.N.l=orb.T.l=0}}cut(null);dim(null);
  $$('section').forEach(e=>e.classList.toggle('on',e.dataset.s===s));app.toggleAttribute('data-rv',TEST&&s!=='intro');
  const three=s==='intro'||s==='title';$('#stage').style.opacity=three?1:0;$('#gl').style.opacity=!three&&st.o.look==='glass'?1:0;$('#gl2').style.opacity=!three&&st.o.look==='ink'?1:0;if(stage&&!three)stage.S.logo=false;
  if(stage){const S=stage.S,N=stage.N;S.ribbons=s==='intro';if(s==='intro'){Object.assign(S,{open:0,drawTo:1,speed:1});Object.assign(N,{open:0,draw:0,speed:5})}if(s==='title'){S.logo=true;stage.reveal(false)}}
@@ -183,7 +185,7 @@ function teach(){if(st.taught||calm)return;const id=++teachId,t0=performance.now
  (function step(n){if(id!==teachId)return;const t=n-t0;if(t>=4600){st.taught=true;stopTeach();spot('soft');paint();return}if(t>=0){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const[a,x]=K[i],[b,y]=K[i+1],p=Math.min(1,(t-a)/(b-a)),e=p*p*(3-2*p);demo=x+(y-x)*e;paint()}requestAnimationFrame(step)})(performance.now())}
 function stopTeach(){teachId++;demo=null;sl.classList.remove('teach');spot('')}
 function tint(){const p=palette(st.o.colour==='rotate'?TURN[st.q%TURN.length]:st.o.colour,(st.a[st.q]??2)/4),c=x=>`rgb(${x.map(y=>Math.round(Math.min(1,y)*255)).join(' ')})`;[1,2,3].forEach(i=>app.style.setProperty('--p'+i,c(p[i])))}
-function unfin(){st.fin=false;$('#fgo').hidden=true}
+function unfin(){st.fin=false;delete app.dataset.lt}
 function showQ(still){unfin();tint();words($('#qt'),Q[st.q][1]);if(still)$$('#qt span').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));$('#qb').textContent=st.q?'Previous':'Back';rg.value=st.a[st.q]??2;drag=null;fillStop();nx.lastChild.textContent=st.q===Q.length-1?'Finish':'Next';
  // A short pause so that a second tap cannot answer the next question by mistake
  sl.classList.add('lock');setTimeout(()=>sl.classList.remove('lock'),LOCK);kick(.55);paint();if(!st.q&&st.a[0]==null)teach()}
