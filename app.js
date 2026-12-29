@@ -1,6 +1,6 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612291440';
-import {save,leaving,SAVING} from './save.js?v=2612291440';
-import {makeOrb,PAL,palette} from './orb.js?v=2612291440';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612291753';
+import {save,leaving,SAVING} from './save.js?v=2612291753';
+import {makeOrb,PAL,palette} from './orb.js?v=2612291753';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -13,7 +13,7 @@ const TRIAL=!SAVING;
 // Shows the time taken, for everyone, while we are testing. Make it false before the festival.
 const TIMER=true;
 const st={s:'intro',i:0,q:0,r:0,a:Array(Q.length).fill(null),from:'title',taught:false,o:{look:'glass',title:'b',colour:'rotate',chart:'spider',score:'points',open:'threads'}};
-let orb=null,ink=null,INKS=null,stage=null,demo=null,drag=null,dims={w:390,h:760,u:1};
+let orb=null,ink=null,INKS=null,stage=null,demo=null,drag=null,lv=null,dims={w:390,h:760,u:1};
 
 /* ---------- Loading: everything is ready before the opening starts ---------- */
 const COL=['#F6AF21','#EF5553','#FFB1E4','#2a7bff','#31C087','#6a5cff'],C=TAU*84,seg=C/6;
@@ -32,7 +32,7 @@ async function load(){const pics=['gyfpune.svg','srmd.svg','him.webp'],jobs=[];
  $$('.scene img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612291440');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612291753');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);rest();if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -47,12 +47,12 @@ const live=()=>st.o.look==='ink'&&ink?ink:orb,kick=a=>live()?.kick(a);
 const DEF={glass:'sunrise',ink:'sunrise'};
 const TURN=['sunrise','ocean','rose','aurora','gold','violet','pearl'];
 function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L.T,k=st.o.look;if(!el){if(!fl){T.y=-420;T.r=60}return}
- const b=rect(el),m=el.dataset.m,h=Math.max(Math.min(b.w,b.h)/2,46);T.x=b.x;T.y=b.y;const col=st.o.colour==='rotate'?(m==='q'?TURN[st.q%TURN.length]:'sunrise'):st.o.colour,v=demo??(m==='q'?drag??st.a[st.q]:m==='arena'?3:2.6),e=v==null?.42:v/4,z=m==='arena'?Math.min(h*.40,54*dims.u*dims.s):h*(.44+.54*e)*.94;T.v=e;
+ const b=rect(el),m=el.dataset.m,h=Math.max(Math.min(b.w,b.h)/2,46);T.x=b.x;T.y=b.y;const col=st.o.colour==='rotate'?(m==='q'?TURN[st.q%TURN.length]:'sunrise'):st.o.colour,v=demo??(m==='q'?lv??drag??st.a[st.q]:m==='arena'?3:2.6),e=v==null?.42:v/4,z=m==='arena'?Math.min(h*.40,54*dims.u*dims.s):h*(.44+.54*e)*.94;T.v=e;
  if(k==='glass'){T.pv=v==null?.5:e;T.r=z;T.pal=col;const u=dims.u*dims.s; // close to the words, so that when it swells it comes a little in front of them
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='ivory'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612291440');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612291753');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -195,7 +195,7 @@ var auto=0;const sl=$('#sl'),rg=$('#rg'),nx=$('#nx'),AUTO=2400,LOCK=750;let teac
 const segs=$$('#prog u');let full=0;
 function bar4(){const n=Math.min(st.q+(st.a[st.q]==null?0:1),st.fin?Q.length:Q.length-1),per=Q.length/4,now=Math.floor(n/per);segs.forEach((e,i)=>e.style.transform=`scaleX(${Math.min(1,Math.max(0,(n-i*per)/per))})`);$('#num').textContent=Math.round(n/Q.length*100)+'%';
  if(now>full&&!calm&&n%per===0)segs[now-1].parentNode.animate([{transform:'none',filter:'none'},{transform:'scaleY(2.1)',filter:'brightness(1.5)',offset:.4},{transform:'none',filter:'none'}],{duration:700,delay:380,easing:'ease-out'});full=now}
-function paint(){bar4();const v=drag??st.a[st.q];sl.classList.toggle('un',v==null&&demo==null);sl.style.setProperty('--x',(demo??v??2)/4);$('#ans').textContent=demo!=null?A[Math.round(demo)]:v==null?'Slide or tap':A[v];nx.disabled=v==null;const e=demo??v;$('.ends').style.setProperty('--x',(e??2)/4);$('.ends').children[0].classList.toggle('aside',e!=null&&e<.85);$('.ends').children[1].classList.toggle('aside',e!=null&&e>3.15);$('.ends').children[0].classList.toggle('hot',e!=null&&e<.5);$('.ends').children[1].classList.toggle('hot',e!=null&&e>3.5)}
+function paint(){bar4();const v=drag??st.a[st.q];sl.classList.toggle('un',v==null&&demo==null);{const x=(demo??lv??v??2)/4;if(lv==null)sl.style.setProperty('--x',x);sl.style.setProperty('--cx',x)};$('#ans').textContent=demo!=null?A[Math.round(demo)]:v==null?'Slide to answer':A[v];nx.disabled=v==null;const e=demo??lv??v;$('.ends').style.setProperty('--x',(e??2)/4);$('.ends').children[0].classList.toggle('aside',e!=null&&e<.85);$('.ends').children[1].classList.toggle('aside',e!=null&&e>3.15);$('.ends').children[0].classList.toggle('hot',e!=null&&e<.5);$('.ends').children[1].classList.toggle('hot',e!=null&&e>3.5)}
 // Shows once, before the first answer: the handle glides to both ends by itself.
 function spot(m){const e=$('#spot');e.className=m||'';if(m!=='on')return;const p=$('[data-s=q]').getBoundingClientRect(),t=$('#ans').getBoundingClientRect(),b=$('.ends').getBoundingClientRect(),g=9*dims.u;e.style.top=t.top-p.top-g+'px';e.style.height=b.bottom-t.top+g*2.2+'px'}
 function teach(){if(st.taught||calm)return;const id=++teachId,t0=performance.now()+1700,K=[[0,2],[950,0],[1650,0],[3050,4],[3750,4],[4600,2]];sl.classList.add('teach');setTimeout(()=>{if(id===teachId)spot('on')},950);
@@ -203,7 +203,7 @@ function teach(){if(st.taught||calm)return;const id=++teachId,t0=performance.now
 function stopTeach(){teachId++;demo=null;sl.classList.remove('teach');spot('')}
 function tint(){const p=palette(st.o.colour==='rotate'?TURN[st.q%TURN.length]:st.o.colour,(st.a[st.q]??2)/4),c=x=>`rgb(${x.map(y=>Math.round(Math.min(1,y)*255)).join(' ')})`;[1,2,3].forEach(i=>app.style.setProperty('--p'+i,c(p[i])))}
 function unfin(){st.fin=false;delete app.dataset.lt}
-function showQ(still){unfin();tint();lap(st.q);words($('#qt'),Q[st.q][1]);if(still)$$('#qt span').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));$('#qb').textContent=st.q?'Previous':'Back';rg.value=st.a[st.q]??2;drag=null;fillStop();nx.lastChild.textContent=st.q===Q.length-1?'Finish':'Next';
+function showQ(still){unfin();tint();lap(st.q);words($('#qt'),Q[st.q][1]);if(still)$$('#qt span').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));$('#qb').textContent=st.q?'Previous':'Back';rg.value=st.a[st.q]??2;drag=lv=null;fillStop();nx.querySelector('b').textContent=st.q===Q.length-1?'Finish':'Next';
  // A short pause so that a second tap cannot answer the next question by mistake
  sl.classList.add('lock');setTimeout(()=>sl.classList.remove('lock'),LOCK);kick(.55);paint();if(!st.q&&st.a[0]==null)teach()}
 const fillStop=()=>nx.firstChild.getAnimations().forEach(a=>a.cancel());
@@ -212,10 +212,20 @@ async function turn(d){clearTimeout(auto);fillStop();if(turning)return;turning=t
 function finale(){clearTimeout(auto);fillStop();st.fin=true;lap(-1);if(st.t0){st.tt=Math.round((Date.now()-st.t0)/1000);st.t0=0}bar4();keep('Finished',{...soFar(),scores:scores()});setTimeout(()=>{if(st.s==='q'&&st.fin&&!fl)flood(WAVE[Q.length-1],()=>go('result'),true)},calm?0:420)}
 function next(){if(st.a[st.q]==null||turning||fl||st.fin)return;if(st.q===Q.length-1)return finale();const w=WAVE[st.q];if(w){lap(-1);flood(w,()=>{if(st.s!=='q')return;if(st.q<Q.length-1){st.q++;showQ(true)}else go('result')})}else if(st.q<Q.length-1)turn(1);else go('result')}
 function answer(v){st.taught=true;spot('');st.a[st.q]=v;drag=null;paint();kick(.8);clearTimeout(auto);fillStop();{nx.firstChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:AUTO,easing:'linear'});auto=setTimeout(next,AUTO+20)}}
-rg.addEventListener('pointerdown',()=>{if(sl.classList.contains('teach')){stopTeach();st.taught=true}held=true;sl.classList.add('dn');clearTimeout(auto);fillStop()});
-rg.addEventListener('input',()=>{const v=+rg.value;if(demo!=null)stopTeach();if(held){if(v!==drag)kick(.35);drag=v;paint()}else{st.a[st.q]=v;paint()}});
-addEventListener('pointerup',()=>{if(!held)return;held=false;sl.classList.remove('dn');if(st.s==='q')answer(+rg.value)});
-addEventListener('pointercancel',()=>{if(!held)return;held=false;drag=null;sl.classList.remove('dn');paint()});
+// While a finger is down, a white circle rides on the line exactly under it, and the slider follows just below. The words change only as the circle passes each point.
+const under=ev=>{const r=rg.getBoundingClientRect();return Math.min(4,Math.max(0,((ev.clientX-r.left)/r.width-.05)/.9*4))};let ownMove=false;
+function slideTo(p){const v=Math.round(p);lv=p;if(v!==drag){if(drag!=null)kick(.35);drag=v}paint()}
+rg.addEventListener('pointerdown',ev=>{if(sl.classList.contains('teach')){stopTeach();st.taught=true}held=true;ownMove=false;clearTimeout(auto);fillStop();
+ let x=+(sl.style.getPropertyValue('--x')||.5),t=performance.now();sl.classList.add('dn');kick(.5);slideTo(under(ev));sl.style.setProperty('--x',x);
+ const follow=n=>{if(!held)return;x+=(lv/4-x)*(calm?1:1-Math.exp(-(n-t)/42));t=n;sl.style.setProperty('--x',x);requestAnimationFrame(follow)};requestAnimationFrame(follow)});
+// On iPhone a long press opens the text magnifier. It must never open while someone answers, or while they hold the drop.
+$('[data-s=q]').addEventListener('touchstart',e=>{if(!e.target.closest('button'))e.preventDefault()},{passive:false});
+rg.addEventListener('pointermove',ev=>{if(held){ownMove=true;slideTo(under(ev))}});
+rg.addEventListener('input',()=>{const v=+rg.value;if(demo!=null)stopTeach();if(held){if(!ownMove)slideTo(v)}else{st.a[st.q]=v;paint()}});
+// On release the circle settles into the nearest point with one soft ring
+function land(){if(calm)return;const[b,r]=$$('.bl');b.animate([{transform:'scale(1)'},{transform:'scale(1.16)',offset:.3,easing:'ease-in-out'},{transform:'scale(.42)'}],{duration:300,easing:'ease-out'});r.animate([{transform:'scale(.6)',opacity:.85},{transform:'scale(2.3)',opacity:0}],{duration:460,delay:60,easing:'cubic-bezier(.15,.7,.3,1)',fill:'backwards'})}
+addEventListener('pointerup',()=>{if(!held)return;const v=drag??+rg.value;held=false;lv=null;sl.classList.remove('dn');if(st.s==='q'){rg.value=v;answer(v);land()}});
+addEventListener('pointercancel',()=>{if(!held)return;held=false;drag=lv=null;sl.classList.remove('dn');paint()});
 nx.onclick=next;$('#qb').onclick=()=>{if(fl||st.fin)return;st.q?turn(-1):go('details')};
 
 /* ---------- Scores: every wealth's answers, shown out of 10 to the nearest quarter ---------- */
@@ -263,6 +273,7 @@ function lay(){ord.forEach((c,p)=>{const e=cards[c];if(e.out)return;e.style.zInd
 function toss(dir){const e=cards[ord[0]];if(e.out)return;e.out=true;ord.push(ord.shift());e.style.transition='transform .26s cubic-bezier(.3,.6,.6,1)';e.style.zIndex=9;e.style.transform=`translate(${dir*108}%,${6*dims.u}px) rotate(${dir*9}deg)`;lay();
  setTimeout(()=>{e.out=false;e.style.transition='';lay()},calm?0:250)}
 const settle=()=>{clearTimeout(nud);deck.classList.remove('deal');cards.forEach(c=>c.getAnimations().forEach(a=>{if(!(a instanceof CSSTransition))a.cancel()}))};let nud=0;
+deck.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 deck.addEventListener('pointerdown',e=>{settle();const c=cards[ord[0]];if(!c||c.out)return;deck.setPointerCapture(e.pointerId);dg={c,x:e.clientX,px:e.clientX,t:performance.now(),v:0,d:0};c.style.transition='none'});
 deck.addEventListener('pointermove',e=>{if(!dg)return;const n=performance.now();dg.v=.6*dg.v+.4*(e.clientX-dg.px)/Math.max(1,n-dg.t);dg.px=e.clientX;dg.t=n;dg.d=e.clientX-dg.x;dg.c.style.transform=`translateX(${dg.d}px) rotate(${dg.d*.035}deg)`});
 const drop=e=>{if(!dg)return;const{c,d,v}=dg;dg=null;c.style.transition='';const land=d+v*160;if(e.type==='pointerup'&&Math.abs(d)<6)toss(-1);else if(e.type==='pointerup'&&Math.abs(land)>80*dims.u)toss(Math.sign(land));else lay()};

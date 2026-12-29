@@ -15,8 +15,8 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 #load p{position:absolute;margin:0;text-align:center}#lp{font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}#lt{top:calc(50% + min(38vw,22vh));left:0;right:0}
 </style>
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=2612291440">
-<link rel="modulepreload" href="app.js?v=2612291440"><link rel="modulepreload" href="content.js?v=2612291440"><link rel="modulepreload" href="save.js?v=2612291440"><link rel="modulepreload" href="orb.js?v=2612291440"><link rel="modulepreload" href="stage.js?v=2612291440"><link rel="modulepreload" href="lib/three.min.js"></head>
+<link rel="stylesheet" href="app.css?v=2612291753">
+<link rel="modulepreload" href="app.js?v=2612291753"><link rel="modulepreload" href="content.js?v=2612291753"><link rel="modulepreload" href="save.js?v=2612291753"><link rel="modulepreload" href="orb.js?v=2612291753"><link rel="modulepreload" href="stage.js?v=2612291753"><link rel="modulepreload" href="lib/three.min.js"></head>
 <body>
 <div id="load" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><g id="lg"></g></svg><p id="lp">0</p><p id="lt">Getting your six worlds ready</p></div>
 <main id="app">
@@ -53,6 +53,7 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
   <p class="ans" id="ans"></p>
   <div class="sl" id="sl"><div class="ln"></div><div class="dots"><s></s><s></s><s></s><s></s><s></s></div>
    <svg class="ar al" viewBox="0 0 40 20" aria-hidden="true"><path d="M12 3 5 10l7 7M22 3l-7 7 7 7M32 3l-7 7 7 7"/></svg><svg class="ar arr" viewBox="0 0 40 20" aria-hidden="true"><path d="m8 3 7 7-7 7M18 3l7 7-7 7M28 3l7 7-7 7"/></svg>
+   <i class="bl"></i><i class="bl r"></i>
    <div class="th"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg><u></u></div><input type="range" id="rg" min="0" max="4" step="1" value="2" aria-label="Your answer, from strongly disagree to strongly agree"></div>
   <div class="ends"><b>Strongly<br>disagree</b><b>Strongly<br>agree</b></div>
   <div id="spot" aria-hidden="true"><p>Choose how true<br>this is for you</p></div><button class="btn pri next" id="nx"><i></i><b>Next</b></button></div></section>
@@ -60,9 +61,10 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 <section data-s="result" aria-label="Your wealth"><div class="pad col">
   <div class="top rt"><button class="back" id="rb">Previous</button><div class="pg" id="pg" aria-hidden="true"><i></i><i></i></div></div>
   <div class="rps"><div class="rp"><h1 id="rh"></h1><p class="lead">This is a mirror for you, and not a verdict on you.</p><div class="chart" id="chart"><svg id="hex" viewBox="-200 -200 400 400" role="img" aria-label="Chart of your six wealths"></svg><div id="axes"></div></div><p class="say" id="say"></p></div>
-   <div class="rp"><h1>Your scores</h1><div id="rows"></div></div></div>
+   <div class="rp"><h1>Your scores</h1><p class="kn">Knowing your weakness is your strength.</p><div id="rows"></div></div></div>
   <button class="btn pri" id="rn"><b></b></button><button class="btn sec" id="rk" hidden>Know more about the wealths</button></div></section>
 
+<div id="turn" role="alert"><i></i>Please turn your phone upright</div>
 <p id="flw" aria-live="polite"></p>
 
 <div id="more" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><img class="mbg" id="mbg" alt=""><button class="back" id="mx">Close</button>
@@ -84,4 +86,4 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 <p id="tm" hidden></p>
 <button id="rv" aria-haspopup="dialog">Options</button>
 <div id="sheet" hidden role="dialog" aria-label="Options for review"><p>For your review only. This will not be on the final site.</p><div id="opts"></div></div>
-</main><script type="module" src="app.js?v=2612291440"></script></body></html>
+</main><script type="module" src="app.js?v=2612291753"></script></body></html>

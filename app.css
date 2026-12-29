@@ -118,7 +118,7 @@ form{margin-top:calc(var(--u)*16)}.f{display:flex;flex-direction:column;flex:1;m
 .row>span:not(.tr){font-size:max(17px,calc(var(--u)*20));line-height:1;display:flex;align-items:center;gap:calc(var(--u)*8)}.row>span svg{width:calc(var(--u)*7);fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.row>b{font-size:calc(var(--u)*27);font-weight:600;line-height:.86;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .z0{--z:#ff8a80}.z1{--z:#ffcb57}.z2{--z:#56dfa4}[data-look=ink] .z0{--z:#c8322b}[data-look=ink] .z1{--z:#9a6a00}[data-look=ink] .z2{--z:#0b7d53}.row>b{color:var(--z)}
 .tr{position:relative;grid-column:2/4;height:calc(var(--u)*11);border-radius:9px;background:var(--line);overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 calc(50% - 1.5px),transparent 0 calc(50% + 1.5px),#000 0 calc(80% - 1.5px),transparent 0 calc(80% + 1.5px),#000 0);mask:linear-gradient(90deg,#000 calc(50% - 1.5px),transparent 0 calc(50% + 1.5px),#000 0 calc(80% - 1.5px),transparent 0 calc(80% + 1.5px),#000 0)}.tr i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*10%);border-radius:9px;background:linear-gradient(90deg,#c97a17,#ffd27a);transform-origin:0 0}
-.lv{display:grid;grid-template-columns:5fr 3fr 2fr;gap:3px;padding-left:calc(var(--u)*66);font-size:max(13px,calc(var(--u)*14.5));font-weight:500;line-height:1.25;color:var(--z)}.lv span{color:var(--z)}.lv span::before{content:"";display:block;height:calc(var(--u)*5);background:var(--z);margin-bottom:calc(var(--u)*7);border-radius:2px}.lv span:first-child::before{border-radius:9px 2px 2px 9px}.lv span:last-child::before{border-radius:2px 9px 9px 2px}.lv em{display:block;font-style:normal;font-weight:400;color:var(--mut)}
+.lv{display:grid;grid-template-columns:5fr 3fr 2fr;gap:3px;padding-left:calc(var(--u)*62);font-size:max(13px,calc(var(--u)*14.5));font-weight:500;line-height:1.25;color:var(--z)}.lv span{color:var(--z)}.lv span::before{content:"";display:block;height:calc(var(--u)*5);background:var(--z);margin-bottom:calc(var(--u)*7);border-radius:2px}.lv span:first-child::before{border-radius:9px 2px 2px 9px}.lv span:last-child::before{border-radius:2px 9px 9px 2px}.lv em{display:block;font-style:normal;font-weight:400;color:var(--mut)}
 
 /* Six cards, one window into each world. They come after joining. */
 [data-s=six] h1{margin-top:calc(var(--u)*12)}#six{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:calc(var(--u)*11);margin-top:calc(var(--u)*18)}#sq{margin-top:calc(var(--u)*16)}
@@ -167,3 +167,40 @@ form{margin-top:calc(var(--u)*16)}.f{display:flex;flex-direction:column;flex:1;m
 
 /* Holding the drop must not open the phone's own menus */
 #app{-webkit-touch-callout:none}.slot{touch-action:none}
+
+/* Before the first touch the slider is an empty outline, a little below the line, so no answer looks chosen.
+   On touch a white circle forms on the line, and the white pours from it through the tip until the slider is full. All of it takes about a third of a second. */
+.th{background:transparent;transition:left .34s cubic-bezier(.3,1.3,.4,1),transform .34s cubic-bezier(.2,1.75,.35,1),box-shadow .25s}
+.th::before{box-sizing:border-box;border:calc(var(--u)*2) solid rgba(244,242,233,0);background:rgba(244,242,233,0);transition:border-color .2s .1s}
+.th::after{content:"";position:absolute;inset:0;transform:rotate(45deg);border-radius:calc(var(--u)*4) 50% 50% 50%;background:var(--ink);clip-path:circle(145% at 0 0);transition:clip-path .24s cubic-bezier(.25,.7,.3,1) .05s}
+.th svg{transition:color .1s .12s}
+.sl.un .th{box-shadow:none;transform:translateY(calc(var(--u)*9)) scale(.94)}.sl.un .th::before{border-color:rgba(244,242,233,.78);background:rgba(244,242,233,.05);transition:none}.sl.un .th::after{clip-path:circle(0% at 0 0);transition:clip-path .18s ease-in}.sl.un .th svg{color:#F4F2E9;transition:none}.sl.un .th u{display:none}
+.sl.teach .th{background:transparent;box-shadow:0 calc(var(--u)*6) calc(var(--u)*24) rgba(0,0,0,.3)}
+/* The circle on the line: it is there only while a finger (or the tutorial) moves the slider */
+.bl{position:absolute;z-index:1;top:var(--ly);left:calc(5% + 90%*var(--cx,.5));width:calc(var(--u)*24);height:calc(var(--u)*24);margin:calc(var(--u)*-12);border-radius:50%;background:var(--ink);transform:scale(0);pointer-events:none;box-shadow:0 0 calc(var(--u)*16) rgba(244,242,233,.55);transition:transform .2s ease-out,left .22s cubic-bezier(.3,1.3,.4,1)}.bl.r{background:none;box-shadow:none;border:calc(var(--u)*2) solid var(--ink);opacity:0}
+.sl.dn .bl:not(.r),.sl.teach:not(.un) .bl:not(.r){transform:scale(1);transition:transform .16s cubic-bezier(.2,1.8,.35,1)}
+.sl.dn .th{transform:scale(1.08);transition:transform .2s cubic-bezier(.2,1.6,.35,1)}
+.sl.dn .ln::after{transition:none}
+
+/* Score bars take the colour of the level, the same as the number */
+.tr i{background:linear-gradient(90deg,var(--zd),var(--z))}.z0{--zd:#b8434a}.z1{--zd:#c97a17}.z2{--zd:#1c8f68}[data-look=ink] .z0{--zd:#a02620}[data-look=ink] .z1{--zd:#7a5200}[data-look=ink] .z2{--zd:#08603f}
+
+/* Nothing can be selected or magnified by a long press, except in the boxes people type in */
+#app,#app *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#app input:not([type=range]){-webkit-user-select:text;user-select:text}
+/* The line and its points are quieter, so the moving circle stands out. The circle wears the colour of the question. */
+.dots s::before{background:#a5a3bd}[data-look=ink] .dots s::before{background:var(--ink)}
+.bl:not(.r){box-sizing:border-box;background:var(--p2);border:calc(var(--u)*3) solid #F4F2E9;box-shadow:0 0 calc(var(--u)*18) var(--p2)}.bl.r{border-color:var(--p2)}
+.kn{font-size:max(15px,calc(var(--u)*17.5));line-height:1.3;color:var(--mut);margin:calc(var(--u)*5) 0 0}
+/* One full bar each. Only the key at the bottom shows where the levels change. */
+.tr{-webkit-mask:none;mask:none}
+/* Short phones: slightly slimmer buttons and margins make room for the same page */
+@media(max-height:600px){[data-s=result] .btn{min-height:44px;padding-block:4px}.rps{margin-top:6px;margin-bottom:8px}.kn{margin-top:1px;line-height:1.2}#rows{min-height:0;margin-top:3px}.row .rl{width:calc(var(--u)*42);height:calc(var(--u)*42);margin:0 calc(var(--u)*2)}.lv{line-height:1.15;padding-top:4px}.lv span::before{margin-bottom:4px}}
+
+/* Levels: clean, flat colours. The orange stays away from the gold of the relics. */
+.z0{--z:#ff7480;--zd:#f0566a}.z1{--z:#ff9a3d;--zd:#fb8324}.z2{--z:#56dfa4;--zd:#33c98b}[data-look=ink] .z0{--z:#c8322b;--zd:#b02a24}[data-look=ink] .z1{--z:#b85a00;--zd:#a34f00}[data-look=ink] .z2{--z:#0b7d53;--zd:#096c47}[data-look=ink] .tile.z0{--z:#ff7480}[data-look=ink] .tile.z1{--z:#ff9a3d}[data-look=ink] .tile.z2{--z:#56dfa4}
+/* A phone held sideways (the width check keeps this away when a keyboard opens) */
+#turn{display:none;position:fixed;inset:0;z-index:60;background:#0a0d24;color:#F4F2E9;font:600 22px/1.3 Outfit,sans-serif;place-content:center;justify-items:center;gap:18px;text-align:center}#turn i{width:30px;height:52px;border:3px solid #F4F2E9;border-radius:8px;animation:upr 2.4s ease-in-out infinite}@keyframes upr{0%,25%{transform:rotate(90deg)}60%,100%{transform:none}}
+@media(orientation:landscape) and (max-height:500px) and (min-width:560px){#turn{display:grid}}
+/* The words on these cards always fit between the picture and the arrow, on every width */
+.tc2 .go,.wa .go,.tc2 .em,.wa .bub{flex:none}.tc2 span,.wa span{min-width:0}
+.tc2 b{font-size:min(calc(var(--u)*18.5),4.45cqw)}.lead2 b{font-size:min(calc(var(--u)*19.5),4.7cqw)}.wa b{font-size:min(calc(var(--u)*18.5),4.45cqw)}.tc2 small,.wa small{font-size:min(max(12.5px,calc(var(--u)*13.5)),3.3cqw)}
