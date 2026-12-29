@@ -31,6 +31,8 @@ export const W=[
   ['Give, even if it is one rupee','Every rupee given for a good cause is worth it.',5380],
   ['Do small, unnoticed acts of kindness','Give your time and effort too. You receive more than you give.',5455],
   ['Stick to your true nature','A flower gives fragrance wherever it is. Let people find peace, love and compassion in you.',5516]]}];
+// Paste the WhatsApp group invite link between the quotes. While it is empty, the button only opens the welcome page.
+export const WHATSAPP='';
 export const VIDEO='https://www.youtube.com/watch?v=_pZcj_2aLQQ';
 // w = which wealth the question belongs to (-1 is an opening question and is not scored).
 export const Q=[[-1,'I have a higher goal in life that truly inspires me, and I am living towards it.'],[-1,'My values guide my choices, and not what people will say.'],

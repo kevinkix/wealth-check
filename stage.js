@@ -112,8 +112,8 @@ export async function makeStage(cv,logoUrl){
    for(const n of['cx','cy','a','w'])N[n]+=(S[n]-N[n])*k;N.open+=(S.open-N.open)*(1-Math.exp(-dt*3));N.speed+=(S.speed-N.speed)*ks;N.spin+=dt*.16*N.speed;N.draw=Math.min(S.drawTo,N.draw+dt*.62);
    for(const n of['lx','ly','lw'])N[n]=S[n];N.tx+=(S.tx-N.tx)*k;N.ty+=(S.ty-N.ty)*k;
    sh.uT.value=t;sh.uA.value=N.a;sh.uSpin.value=N.spin;sh.uW.value=N.w;sh.uC.value.set(N.cx-W/2,H/2-N.cy);
-   rib.forEach((m,i)=>{m.visible=shades[i].visible=S.ribbons&&(S.kind==='silk'||S.all);const x=Math.min(1,Math.max(0,(N.draw-i*.07)/.65));m.material.uniforms.uDraw.value=1.12*(1-Math.pow(1-x,2.2))});
-   threads.visible=S.ribbons&&(S.kind==='threads'||S.all);ring.visible=S.ribbons&&(S.kind==='glass'||S.all);ud.value=N.draw;upx.value=Math.max(1,2.2/q);
+   rib.forEach((m,i)=>{m.visible=shades[i].visible=S.ribbons&&S.kind==='silk';const x=Math.min(1,Math.max(0,(N.draw-i*.07)/.65));m.material.uniforms.uDraw.value=1.12*(1-Math.pow(1-x,2.2))});
+   threads.visible=S.ribbons&&S.kind==='threads';ring.visible=S.ribbons&&S.kind==='glass';ud.value=N.draw;upx.value=Math.max(1,2.2/q);
    // The reveal. The circle draws in and light gathers, it bursts open, and the ten letters fly in from behind the viewer and land one by one.
    T0+=dt;const q0=big?.66:.10,gap=big?.085:.035,len=big?.62:.70,hit=big?HIT-.02:9;let pulse=0;
    if(S.logo&&big&&S.ribbons){pulse=-.26*out(T0/.60);if(T0>q0)pulse=-.26+(.62)*out((T0-q0)/.30)-.36*out((T0-q0-.22)/1.0);}

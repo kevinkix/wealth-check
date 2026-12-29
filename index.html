@@ -33,17 +33,18 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
   <div id="worlds"></div><div class="ring" id="ring"></div><div class="shade"></div><div id="fly"></div>
   <div class="player" id="player"><img src="img/player2.webp" alt="A player in a VR headset, seen from behind, looking into the world in front of him"><div class="rim"></div></div>
   <div class="foot"></div><div class="tl" id="lb1" role="img" aria-label="Game of Life"></div>
-  <div class="acts"><button class="btn pri" data-go="details"><b>Take the Wealth Check</b><small>20 questions, about 4 minutes</small></button><button class="btn sec" data-go="join">Join the GYF Community</button></div>
+  <div class="acts"><button class="tc2 lead2" data-go="details"><svg class="em" viewBox="0 0 48 48" aria-hidden="true"><path d="M24.0 3.0L42.2 13.5L42.2 34.5L24.0 45.0L5.8 34.5L5.8 13.5Z" fill="none" stroke="#15296a" stroke-opacity=".28" stroke-width="1.4"/><path d="M24 24L24.0 7.0L33.5 18.5Z" fill="#8d7bff"/><path d="M24 24L33.5 18.5L40.5 33.5Z" fill="#2fbf87"/><path d="M24 24L40.5 33.5L24.0 38.0Z" fill="#f4736d"/><path d="M24 24L24.0 38.0L13.6 30.0Z" fill="#f0a21a"/><path d="M24 24L13.6 30.0L8.4 15.0Z" fill="#3aa9ee"/><path d="M24 24L8.4 15.0L24.0 7.0Z" fill="#ee86c6"/></svg><span><b>Take the Wealth Check</b><small>20 questions, about 4 minutes</small></span><i class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.6 3.6 13 8l-4.4 4.4"/></svg></i></button>
+   <button class="tc2" data-go="join"><svg class="em ppl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="6.4"/><path d="M12.6 37.5c0-7.4 5-12 11.4-12s11.4 4.6 11.4 12"/><circle cx="9.6" cy="20.5" r="4.4"/><path d="M2.6 35.5c0-4.6 2.6-7.8 6.6-8.2"/><circle cx="38.4" cy="20.5" r="4.4"/><path d="M45.4 35.5c0-4.6-2.6-7.8-6.6-8.2"/></svg><span><b>Join the GYF Community</b><small>Wisdom, seva and sports, together</small></span><i class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.6 3.6 13 8l-4.4 4.4"/></svg></i></button></div>
 </section>
 <canvas id="stage" aria-hidden="true"></canvas>
 
 <section data-s="details" aria-label="Your details"><div class="pad col">
   <button class="back r" data-go="title">Back</button><div class="slot grow" data-m="hello"></div>
-  <h1 class="r">First, who are you?</h1><p class="lead r">Your result will be sent to your email.</p>
+  <h1 class="r">First, who are you?</h1><p class="lead r" id="dl"></p>
   <form id="fd" novalidate class="r"><div class="f"><label for="nm">Name</label><input id="nm" autocomplete="name" autocapitalize="words" enterkeyhint="next"></div><div class="f"><label for="em">Email</label><input id="em" type="email" inputmode="email" autocomplete="email" enterkeyhint="next"></div>
   <div class="two"><div class="f"><label for="ph">Phone</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next"></div><div class="f age"><label for="ag">Age</label><input id="ag" inputmode="numeric" maxlength="2" enterkeyhint="done"></div></div>
-  <label class="ck"><input type="checkbox" id="ok" checked><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.4 3.4 3.4L15 6.8"/></svg></span>Email me my result</label>
-  <p class="err" id="e1" role="alert"></p><button class="btn pri" type="submit"><b>Begin</b></button></form></div></section>
+  <label class="ck" id="ckr"><input type="checkbox" id="ok" checked><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.4 3.4 3.4L15 6.8"/></svg></span>Email me my result</label>
+  <p class="err" id="e1" role="alert"></p><button class="btn pri" type="submit"><b id="db">Begin</b></button></form></div></section>
 
 <section data-s="q" aria-label="Questions"><div class="pad col">
   <div class="top"><button class="back" id="qb">Previous</button><div class="prog" id="prog" aria-hidden="true"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div><span class="num" id="num"></span></div>
@@ -68,12 +69,12 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
  <div id="deck" tabindex="0" role="group" aria-label="Three tips. Swipe for the next one."></div>
  <a id="mw" aria-label="Watch Pujya Gurudevshri’s wisdom talk on this wealth" target="_blank" rel="noopener"><span class="mhim"><img src="img/him.webp" alt=""></span><span class="mtx"><small>Know more about</small><b id="mk"></b></span><i class="mpl"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg></i></a></div>
 
-<section data-s="join" aria-label="Arena of Mastery"><div class="pad col">
+<section data-s="join" aria-label="Mastermind Alliance"><div class="pad col">
   <button class="back r" id="jb">Back</button><div class="slot grow arena" data-m="arena" id="arena"></div>
-  <h1 class="r">Enter the Arena of Mastery</h1><p class="lead r" id="jl"></p>
-  <form id="fj" novalidate class="r"><div class="two"><div class="f"><label for="jn">Name</label><input id="jn" autocomplete="name" autocapitalize="words" enterkeyhint="next"></div><div class="f"><label for="jp">Phone</label><input id="jp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done"></div></div><p class="err" id="e2" role="alert"></p><button class="btn pri" type="submit"><b>Count me in</b></button></form></div></section>
+  <h1 class="r">Join the Mastermind Alliance</h1><p class="lead r" id="jl"></p>
+  <a class="wa r" id="wa" target="_blank" rel="noopener"><i class="bub"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8.5A4.5 4.5 0 0 1 9.500 4h13A4.500 4.500 0 0 1 27 8.500v9a4.500 4.500 0 0 1-4.500 4.500H14l-6.200 5.200c-.7.600-1.800.100-1.800-.8V21.400A4.500 4.500 0 0 1 5 17.500z"/><circle cx="11" cy="13" r="1.7"/><circle cx="16" cy="13" r="1.7"/><circle cx="21" cy="13" r="1.7"/></svg></i><span><b>Join our WhatsApp group</b><small>Say hello, we will take it from there</small></span><i class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.6 3.6 13 8l-4.4 4.4"/></svg></i></a></div></section>
 
-<section data-s="done" aria-label="Done"><div class="pad col"><div class="slot grow arena" data-m="arena"></div><h1 class="r" id="dh">Welcome to the arena</h1><p class="lead r">The Pune Youth Group team will contact you soon.</p><button class="btn pri r" id="dk"><b>Know more about the wealths</b></button><button class="btn sec r" data-go="title">Back to start</button></div></section>
+<section data-s="done" aria-label="Done"><div class="pad col"><div class="slot grow arena" data-m="arena"></div><h1 class="r" id="dh">Welcome to the Alliance</h1><p class="lead r" id="de">See you in the group.</p><button class="btn pri r" id="dk"><b>Know more about the wealths</b></button><button class="btn sec r" data-go="title">Back to start</button></div></section>
 
 <section data-s="six" aria-label="Know more about each wealth"><div class="pad col">
   <div class="top"><button class="back" id="sb">Close</button></div><h1 class="r">Your six wealths</h1><p class="lead r" id="sl6"></p><div id="six"></div><button class="btn pri" id="sq" data-go="details"><b>Take the Wealth Check</b></button></div></section>
