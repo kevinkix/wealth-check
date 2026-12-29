@@ -1,3 +1,6 @@
+/* The fonts live inside the site, so the page looks right even on slow or blocked internet */
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url(fonts/bodoni-moda.woff2) format('woff2');font-weight:400 900;font-display:swap}
 /* The colour of the present drop also colours the bar, the slider and the button. It changes smoothly. */
 @property --p1{syntax:'<color>';inherits:true;initial-value:#fa5270}@property --p2{syntax:'<color>';inherits:true;initial-value:#ffa829}@property --p3{syntax:'<color>';inherits:true;initial-value:#ff7880}
 /* Every size is N × --u. --u is about 1px on a 390×760 phone and grows or shrinks with the screen. */
@@ -11,7 +14,7 @@
 section{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .45s,visibility 0s .45s}section.on{visibility:visible;opacity:1;transition:opacity .45s}
 .pad{padding:calc(env(safe-area-inset-top) + var(--u)*16) calc(var(--u)*24) var(--bb)}
 .col{height:100%;display:flex;flex-direction:column}.grow{flex:1 1 0;min-height:calc(var(--u)*60)}
-h1,h2,h3{font-family:var(--dis),Outfit,serif;font-weight:var(--dw);line-height:1.1;letter-spacing:-.018em;margin:0 0 0 -.035em;text-wrap:balance;font-size:calc(var(--u)*35*var(--ds))}
+h1,h2,h3{font-family:var(--dis),Outfit,system-ui,sans-serif;font-weight:var(--dw);line-height:1.1;letter-spacing:-.018em;margin:0 0 0 -.035em;text-wrap:balance;font-size:calc(var(--u)*35*var(--ds))}
 p{margin:0}.lead{font-size:max(15px,calc(var(--u)*17));line-height:1.42;color:var(--mut);margin-top:calc(var(--u)*8);text-wrap:pretty}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .btn{position:relative;overflow:hidden;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:max(50px,calc(var(--u)*60));border-radius:99px;font-size:max(16px,calc(var(--u)*18));padding:calc(var(--u)*8) calc(var(--u)*20);transition:transform .4s cubic-bezier(.2,1.7,.4,1),opacity .3s}
