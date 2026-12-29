@@ -1,5 +1,5 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290853';
-import {makeOrb,PAL,palette} from './orb.js?v=2612290853';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290857';
+import {makeOrb,PAL,palette} from './orb.js?v=2612290857';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -18,13 +18,15 @@ let orb=null,ink=null,INKS=null,stage=null,demo=null,drag=null,dims={w:390,h:760
 const COL=['#F6AF21','#EF5553','#FFB1E4','#2a7bff','#31C087','#6a5cff'],C=TAU*84,seg=C/6;
 $('#lg').innerHTML=COL.map((c,i)=>`<circle class="bk" cx="100" cy="100" r="84" stroke-dasharray="${seg-17} ${C}" transform="rotate(${i*60-85} 100 100)"/><circle class="lb" cx="100" cy="100" r="84" stroke="${c}" stroke-dasharray="0 ${C}" opacity="0" transform="rotate(${i*60-85} 100 100)"/>`).join('');
 let shown=0,goal=0,loadOn=true;(function bar(){shown+=(goal-shown)*.12;$('#lp').textContent=Math.round(shown*100);$$('.lb').forEach((e,i)=>{const p=Math.min(1,Math.max(0,shown*6-i));e.setAttribute('stroke-dasharray',`${p*(seg-17)} ${C}`);e.setAttribute('opacity',p>.01?1:0)});if(loadOn)requestAnimationFrame(bar)})();
-async function load(){const pics=['gyfpune.svg','srmd.svg','him.webp','player2.webp','rim2.webp',...W.flatMap(w=>[`w-${w.k}.webp`,`r-${w.k}.webp`])],jobs=[];
+// If a phone still holds an older copy of the page, load the new one while the loading ring is showing. It tries only once.
+async function fresh(){const mine=new URL(import.meta.url).searchParams.get('v');if(!mine)return;try{const t=await(await fetch('./index.html?c='+Date.now(),{cache:'no-store'})).text(),now=t.match(/app\.js\?v=(\d+)/)?.[1];if(now&&now!==mine&&sessionStorage.getItem('wc-v')!==now){sessionStorage.setItem('wc-v',now);const u=new URL(location.href);u.searchParams.set('v',now);location.replace(u);await new Promise(()=>{})}}catch{}}
+async function load(){await Promise.race([fresh(),wait(2500)]);const pics=['gyfpune.svg','srmd.svg','him.webp','player2.webp','rim2.webp',...W.flatMap(w=>[`w-${w.k}.webp`,`r-${w.k}.webp`])],jobs=[];
  const all=pics.length+4;let n=0;const tick=()=>goal=++n/all,cap=(p,ms)=>Promise.race([p,wait(ms)]).catch(()=>{}).then(tick);
  for(const p of pics)jobs.push(cap((async()=>{const i=new Image;i.src='img/'+p;await i.decode()})(),25000));
  $$('.w img,.rel,.scene img,.player img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290853');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290857');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -44,7 +46,7 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
   T.s=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='gold'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290853');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290857');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -268,13 +270,13 @@ let sixFrom='done';const toSix=()=>{sixFrom=st.s;go('six')};$('#dk').onclick=$('
 /* ---------- Review menu ---------- */
 const css=c=>'#'+c.map(x=>Math.round(Math.min(1,x)*255).toString(16).padStart(2,'0')).join(''),chip=k=>k==='rotate'?'conic-gradient(#f6527a,#ffa829,#1fc487,#04a3e6,#a342ff,#f6527a)':k==='shift'?'linear-gradient(90deg,#04a3e6,#a342ff,#fa7a14)':`linear-gradient(135deg,${css(PAL[k][0])},${css(PAL[k][1])} 45%,${css(PAL[k][2])} 75%,${css(PAL[k][3])})`;
 const OPT=[['open','Opening',[['threads','Threads of light'],['silk','Silk circle'],['glass','Liquid ring']]],['look','Style',[['glass','1 Liquid glass'],['ink','2 Ink in water']]],['colour','Colours',[['rotate','New colour every question'],['sunrise','Original'],['shift','Changes with the answer'],['ocean','Ocean'],['aurora','Aurora'],['rose','Rose'],['gold','Gold'],['violet','Violet'],['pearl','Pearl']]],['chart','Chart',[['spider','Spider'],['petals','Petals']]],['score','Scores',[['points','7.5/10'],['grades','A+, A, B, C']]]];
-const JUMP=[['intro','Opening'],['title','Title'],['details','Details'],['q','Questions'],['result','Sample result'],['join','Community'],['six','Six cards']];
+const JUMP=[['intro','Opening'],['title','Title'],['details','Details'],['q','Questions'],['last','Last question'],['result','Sample result'],['join','Community'],['six','Six cards']];
 function menu(){$('#opts').innerHTML=OPT.map(([k,t,o])=>`<h3>${t}</h3><div class="g">${o.map(([v,l])=>`<button data-o="${k}" data-v="${v}" class="${st.o[k]===v?'on':''}">${k==='colour'?`<i style="background:${chip(v)}"></i>`:''}${l}</button>`).join('')}</div>`).join('')+`<h3>Go to</h3><div class="g">${JUMP.map(([v,l])=>`<button data-j="${v}">${l}</button>`).join('')}</div>`}
 function sample(){const c=[0,0,0,0,0,0];st.a=Q.map(q=>q[0]<0?3:SAMPLE[q[0]][c[q[0]]++])}
 $('#rv').onclick=()=>{menu();$('#sheet').hidden=!$('#sheet').hidden};
 $('#opts').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const{o,v,j}=b.dataset;
  if(o){st.o[o]=v;if(o==='look'){$('#sheet').hidden=true;await look(v);const s=['intro','title'].includes(st.s)?'details':st.s,r=st.r;go(s);if(s==='result'){st.r=r;page()}}else if(o==='open')go('intro');else if(o==='colour'){if(!$('section.on .slot')){st.q=0;go('q')}}else{if(st.a.every(x=>x==null))sample();const r=o==='chart'?0:st.s==='result'?st.r:1;if(st.s!=='result')go('result');st.r=r;showR()}$('#sheet').hidden=true}
- if(j){if(j==='result'||j==='six'){sample();st.tt=0}if(j==='q'){st.q=0;st.a.fill(null);st.taught=false}go(j)}};
+ if(j){if(j==='result'||j==='six'){sample();st.tt=0}if(j==='last'){sample();st.q=Q.length-1;st.a[st.q]=null;st.taught=true;go('q');$('#sheet').hidden=true;return}if(j==='q'){st.q=0;st.a.fill(null);st.taught=false}go(j)}};
 document.addEventListener('pointerdown',e=>{if(!$('#sheet').hidden&&!e.target.closest('#sheet,#rv'))$('#sheet').hidden=true});
 
 /* ---------- Start ---------- */
