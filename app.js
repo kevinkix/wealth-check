@@ -51,7 +51,7 @@ function behind(){const L=live();if(st.o.look!=='glass'||!L){cut(null);dim(fl?$(
  const el=st.s==='q'?$('#qt'):st.s==='details'?$('[data-s=details] h1'):null;if(!el){cut(null);return}const r=rect(el),R=L.N.r*1.16;cut(L.N.y-R<r.y+r.h/2+4&&L.N.y+R>r.y-r.h/2-4?el:null,L)}
 
 /* ---------- Water moment: a short breath between questions ---------- */
-let fl=null;const WAVE={4:'Getting to know you',10:'Making sense of it',15:'Almost there',[Q.length-1]:'Putting it all together'},EXP=720,BACK=880;let HOLD=1180;
+let fl=null;const WAVE={4:'Looking beyond money',9:'Going a little deeper',14:'Your picture is forming',[Q.length-1]:'Revealing your true wealth'},EXP=720,BACK=880;let HOLD=1300;
 function flood(txt,mid){if(calm||!live()){mid();return}clearTimeout(auto);const L=live();fl={t:performance.now(),r:L.N.r,x:L.N.x,y:L.N.y,mid,step:0};app.dataset.fl=1;kick(1);
  const w=$('#flw');w.textContent='';w.setAttribute('aria-label',txt);txt.split(' ').forEach((t,i)=>{if(i)w.append(' ');const o=document.createElement('span');o.setAttribute('aria-hidden','true');[...t].forEach(ch=>{const e=document.createElement('span');e.textContent=ch;o.append(e)});w.append(o)});
  fl.L=[...w.querySelectorAll('span span')];fl.L.forEach((e,i)=>{e.animate([{opacity:0,transform:'translateY(.7em) scale(.7)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:620,delay:EXP*.62+i*22,easing:ease,fill:'both'});e.animate([{translate:'0 -.045em'},{translate:'0 .055em'}],{duration:850,delay:EXP*.62+i*70,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})})}
@@ -140,7 +140,7 @@ function go(s){const old=st.s;if(s==='join')st.from=old==='result'?'result':'tit
  // Test timer: from the first question to the result
  $('#tm').hidden=true;if(s==='result'){st.r=0;showR();if(old==='q'&&st.t0){st.tt=Math.round((Date.now()-st.t0)/1000);st.t0=0}if(st.tt&&TEST){$('#tm').textContent=`Time ${st.tt/60|0}:${String(st.tt%60).padStart(2,'0')}`;$('#tm').hidden=false}}
  if(!three)rise([...$(`[data-s=${s}]`).querySelectorAll('.r')],90,120);
- if(s==='join'){$('#jl').textContent='Join the Pune Youth Group, a community of like-minded people. We meet every fortnight for satsang, seva, sports and much more.'}
+ if(s==='join'){$('#jl').innerHTML='<b>Pune Youth Group</b> is a community of <span style="white-space:nowrap">like-minded</span> people. Every fortnight, we meet to gain wisdom, serve others, play sports and grow together.'}
  if(s==='six')six();
  if(s==='done'&&old!=='six'){arB=1;orb?.kick(1)}
  if(s==='join'&&!$('#jn').value){$('#jn').value=$('#nm').value;$('#jp').value=$('#ph').value}}
