@@ -1,5 +1,6 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290940';
-import {makeOrb,PAL,palette} from './orb.js?v=2612290940';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290953';
+import {save,leaving,SAVING} from './save.js?v=2612290953';
+import {makeOrb,PAL,palette} from './orb.js?v=2612290953';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -8,7 +9,7 @@ const SAMPLE=[[3,3,3],[2,2,1],[4,3,4],[3,2,3],[2,2,3],[4,3,3]]; // for the revie
 // On the public address, the review button and the timer show only with ?test at the end of the link
 const TEST=!/github\.io$/.test(location.hostname)||/[?&]test/.test(location.search);
 // While this is true, the pages say honestly that nothing is saved. Make it false when emails and joining are connected.
-const TRIAL=true;
+const TRIAL=!SAVING;
 // Shows the time taken, for everyone, while we are testing. Make it false before the festival.
 const TIMER=true;
 const st={s:'intro',i:0,q:0,r:0,a:Array(Q.length).fill(null),from:'title',taught:false,o:{look:'glass',title:'b',colour:'rotate',chart:'spider',score:'points',open:'threads'}};
@@ -26,7 +27,7 @@ async function load(){await Promise.race([fresh(),wait(2500)]);const pics=['gyfp
  $$('.w img,.rel,.scene img,.player img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290940');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290953');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -46,7 +47,7 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='pearl'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290940');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290953');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -165,14 +166,21 @@ function go(s){const old=st.s;if(s==='join')st.from=old==='result'?'result':'tit
 }
 // Details are taken once, at the start, for the questions and for the group
 let want='q';const digits=()=>$('#ph').value.replace(/\D/g,'').length,mailOk=()=>/^\S+@\S+\.\S+$/.test($('#em').value.trim()),known=()=>$('#nm').value.trim()&&digits()>=10&&mailOk();
-const begin=()=>{st.q=0;st.a.fill(null);st.t0=0;go('q')};
+// What is saved for each person. Answers are 1 to 5, from Strongly disagree to Strongly agree
+let fake=false,qs=Array(Q.length).fill(0),qAt=0,qOn=-1;
+const person=()=>({name:$('#nm').value.trim().slice(0,80),email:$('#em').value.trim().slice(0,120),phone:$('#ph').value.replace(/[^\d+]/g,'').slice(0,16),age:$('#ag').value.replace(/\D/g,'').slice(0,3),mail:$('#ok').checked});
+const lap=q=>{const n=Date.now();if(qOn>=0&&qAt)qs[qOn]+=Math.min(600,(n-qAt)/1000);qOn=q;qAt=n};
+const soFar=()=>({answers:st.a.map(x=>x==null?null:x+1),secs:st.t0?Math.round((Date.now()-st.t0)/1000):st.tt||0,qsecs:qs.map(x=>Math.round(x*10)/10)});
+const keep=(status,more)=>{if(!fake&&known())save({...(status?{status}:{}),...person(),...more})};
+document.addEventListener('visibilitychange',()=>{if(st.s!=='q'||st.fin||fake)return;if(document.hidden){lap(-1);leaving(soFar())}else lap(st.q)});
+const begin=()=>{fake=false;st.q=0;st.a.fill(null);st.t0=0;qs.fill(0);qOn=-1;go('q');keep('Started',{...soFar(),scores:null})};
 // Never ask twice: a person who gave their details, or who already has a result, goes straight on
-function enter(to){if(to==='join'&&(known()||st.a.every(x=>x!=null)))return go('join');if(to==='details'&&known())return begin();if(to==='join'||to==='details'){want=to==='join'?'join':'q';const g=want==='join';$('#dl').textContent=TRIAL?'This is a test version. Your details are not saved or sent yet.':g?'So that we can stay in touch with you.':'Your result will be sent to your email.';$('#ckr').hidden=g;$('#db').textContent=g?'Continue':'Begin';$('#e1').textContent='';return go('details')}go(to)}
+function enter(to){if(to==='join'&&(known()||st.a.every(x=>x!=null)))return go('join');if(to==='details'&&known())return begin();if(to==='join'||to==='details'){want=to==='join'?'join':'q';const g=want==='join';$('#dl').textContent=TRIAL?'This is a test version. Your details are not saved or sent yet.':g?'Saved for the GYF Pune team, so that we can stay in touch.':'Your details and answers are saved for the GYF Pune team.';$('#ckr').hidden=g;$('#db').textContent=g?'Continue':'Begin';$('#e1').textContent='';return go('details')}go(to)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)enter(b.dataset.go)});
 $('#jb').onclick=()=>{const f=st.from;go(f);if(f==='result'){st.r=1;page()}};
 $('#fd').onsubmit=e=>{e.preventDefault();const bad=!$('#nm').value.trim()?['nm','Please write your name.']:!mailOk()?['em','Please check your email.']:digits()<10?['ph','Please check your phone number.']:null;$('#e1').textContent=bad?bad[1]:'';if(bad){$('#'+bad[0]).focus();return}
- document.activeElement?.blur();if(want==='join')go('join');else begin()};
-$('#wa').onclick=()=>{const n=$('#nm').value.trim().split(' ')[0];$('#dh').textContent=n?`Welcome to the Alliance, ${n}`:'Welcome to the Alliance';$('#de').textContent=WHATSAPP?'See you in the group.':'The WhatsApp link will be added here soon.';setTimeout(()=>go('done'),WHATSAPP?500:120)};
+ document.activeElement?.blur();if(want==='join'){fake=false;keep('Joined only',{});go('join')}else begin()};
+$('#wa').onclick=()=>{keep(null,{wa:true});const n=$('#nm').value.trim().split(' ')[0];$('#dh').textContent=n?`Welcome to the Alliance, ${n}`:'Welcome to the Alliance';$('#de').textContent=WHATSAPP?'See you in the group.':'The WhatsApp link will be added here soon.';setTimeout(()=>go('done'),WHATSAPP?500:120)};
 
 /* ---------- Questions ---------- */
 var auto=0;const sl=$('#sl'),rg=$('#rg'),nx=$('#nx'),AUTO=2400,LOCK=750;let teachId=0,held=false,turning=false;
@@ -188,14 +196,14 @@ function teach(){if(st.taught||calm)return;const id=++teachId,t0=performance.now
 function stopTeach(){teachId++;demo=null;sl.classList.remove('teach');spot('')}
 function tint(){const p=palette(st.o.colour==='rotate'?TURN[st.q%TURN.length]:st.o.colour,(st.a[st.q]??2)/4),c=x=>`rgb(${x.map(y=>Math.round(Math.min(1,y)*255)).join(' ')})`;[1,2,3].forEach(i=>app.style.setProperty('--p'+i,c(p[i])))}
 function unfin(){st.fin=false;delete app.dataset.lt}
-function showQ(still){unfin();tint();words($('#qt'),Q[st.q][1]);if(still)$$('#qt span').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));$('#qb').textContent=st.q?'Previous':'Back';rg.value=st.a[st.q]??2;drag=null;fillStop();nx.lastChild.textContent=st.q===Q.length-1?'Finish':'Next';
+function showQ(still){unfin();tint();lap(st.q);words($('#qt'),Q[st.q][1]);if(still)$$('#qt span').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));$('#qb').textContent=st.q?'Previous':'Back';rg.value=st.a[st.q]??2;drag=null;fillStop();nx.lastChild.textContent=st.q===Q.length-1?'Finish':'Next';
  // A short pause so that a second tap cannot answer the next question by mistake
  sl.classList.add('lock');setTimeout(()=>sl.classList.remove('lock'),LOCK);kick(.55);paint();if(!st.q&&st.a[0]==null)teach()}
 const fillStop=()=>nx.firstChild.getAnimations().forEach(a=>a.cancel());
 async function turn(d){clearTimeout(auto);fillStop();if(turning)return;turning=true;sl.classList.add('lock');if(!calm)await $('#qt').animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:`translateY(${-18*d}px)`,filter:'blur(8px)'}],{duration:240,easing:'ease-in'}).finished;turning=false;if(st.s!=='q')return;st.q+=d;showQ()}
 // The last answer is in: the bar completes, and the drop takes the whole screen
-function finale(){clearTimeout(auto);fillStop();st.fin=true;if(st.t0){st.tt=Math.round((Date.now()-st.t0)/1000);st.t0=0}bar4();setTimeout(()=>{if(st.s==='q'&&st.fin&&!fl)flood(WAVE[Q.length-1],()=>go('result'),true)},calm?0:420)}
-function next(){if(st.a[st.q]==null||turning||fl||st.fin)return;if(st.q===Q.length-1)return finale();const w=WAVE[st.q];if(w){flood(w,()=>{if(st.s!=='q')return;if(st.q<Q.length-1){st.q++;showQ(true)}else go('result')})}else if(st.q<Q.length-1)turn(1);else go('result')}
+function finale(){clearTimeout(auto);fillStop();st.fin=true;lap(-1);if(st.t0){st.tt=Math.round((Date.now()-st.t0)/1000);st.t0=0}bar4();keep('Finished',{...soFar(),scores:scores()});setTimeout(()=>{if(st.s==='q'&&st.fin&&!fl)flood(WAVE[Q.length-1],()=>go('result'),true)},calm?0:420)}
+function next(){if(st.a[st.q]==null||turning||fl||st.fin)return;if(st.q===Q.length-1)return finale();const w=WAVE[st.q];if(w){lap(-1);flood(w,()=>{if(st.s!=='q')return;if(st.q<Q.length-1){st.q++;showQ(true)}else go('result')})}else if(st.q<Q.length-1)turn(1);else go('result')}
 function answer(v){st.taught=true;spot('');st.a[st.q]=v;drag=null;paint();kick(.8);clearTimeout(auto);fillStop();{nx.firstChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:AUTO,easing:'linear'});auto=setTimeout(next,AUTO+20)}}
 rg.addEventListener('pointerdown',()=>{if(sl.classList.contains('teach')){stopTeach();st.taught=true}held=true;sl.classList.add('dn');clearTimeout(auto);fillStop()});
 rg.addEventListener('input',()=>{const v=+rg.value;if(demo!=null)stopTeach();if(held){if(v!==drag)kick(.35);drag=v;paint()}else{st.a[st.q]=v;paint()}});
@@ -276,15 +284,15 @@ const css=c=>'#'+c.map(x=>Math.round(Math.min(1,x)*255).toString(16).padStart(2,
 const OPT=[['open','Opening',[['threads','Threads of light'],['silk','Silk circle'],['glass','Liquid ring']]],['look','Style',[['glass','1 Liquid glass'],['ink','2 Ink in water']]],['colour','Colours',[['rotate','New colour every question'],['sunrise','Original'],['shift','Changes with the answer'],['ocean','Ocean'],['aurora','Aurora'],['rose','Rose'],['gold','Gold'],['violet','Violet'],['pearl','Pearl']]],['chart','Chart',[['spider','Spider'],['petals','Petals']]],['score','Scores',[['points','7.5/10'],['grades','A+, A, B, C']]]];
 const JUMP=[['intro','Opening'],['title','Title'],['details','Details'],['q','Questions'],['last','Last question'],['result','Sample result'],['join','Community'],['six','Six cards']];
 function menu(){$('#opts').innerHTML=`<h3>Go to</h3><div class="g">${JUMP.map(([v,l])=>`<button data-j="${v}">${l}</button>`).join('')}</div>`+OPT.map(([k,t,o])=>`<h3>${t}</h3><div class="g">${o.map(([v,l])=>`<button data-o="${k}" data-v="${v}" class="${st.o[k]===v?'on':''}">${k==='colour'?`<i style="background:${chip(v)}"></i>`:''}${l}</button>`).join('')}</div>`).join('')}
-function sample(){const c=[0,0,0,0,0,0];st.a=Q.map(q=>q[0]<0?3:SAMPLE[q[0]][c[q[0]]++])}
+function sample(){fake=true;const c=[0,0,0,0,0,0];st.a=Q.map(q=>q[0]<0?3:SAMPLE[q[0]][c[q[0]]++])}
 $('#rv').onclick=()=>{menu();$('#sheet').hidden=!$('#sheet').hidden};
 $('#opts').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const{o,v,j}=b.dataset;
  if(o){st.o[o]=v;if(o==='look'){$('#sheet').hidden=true;await look(v);const s=['intro','title'].includes(st.s)?'details':st.s,r=st.r;go(s);if(s==='result'){st.r=r;page()}}else if(o==='open')go('intro');else if(o==='colour'){if(!$('section.on .slot')){st.q=0;go('q')}}else{if(st.a.every(x=>x==null))sample();const r=o==='chart'?0:st.s==='result'?st.r:1;if(st.s!=='result')go('result');st.r=r;showR()}$('#sheet').hidden=true}
- if(j){if(j==='result'||j==='six'){sample();st.tt=0}if(j==='last'){sample();st.q=Q.length-1;st.a[st.q]=null;st.taught=true;go('q');$('#sheet').hidden=true;return}if(j==='q'){st.q=0;st.a.fill(null);st.taught=false}go(j)}};
+ if(j){if(j==='result'||j==='six'){sample();st.tt=0}if(j==='last'){sample();st.q=Q.length-1;st.a[st.q]=null;st.taught=true;go('q');$('#sheet').hidden=true;return}if(j==='q'){st.taught=false;$('#sheet').hidden=true;return begin()}go(j)}};
 document.addEventListener('pointerdown',e=>{if(!$('#sheet').hidden&&!e.target.closest('#sheet,#rv'))$('#sheet').hidden=true});
 
 /* ---------- Start ---------- */
-if(WHATSAPP)$('#wa').href=WHATSAPP;$('#dl').textContent=TRIAL?'This is a test version. Your details are not saved or sent yet.':'Your result will be sent to your email.';
+if(WHATSAPP)$('#wa').href=WHATSAPP;$('#dl').textContent=TRIAL?'This is a test version. Your details are not saved or sent yet.':'Your details and answers are saved for the GYF Pune team.';
 new ResizeObserver(size).observe(app);
 const hot=window.claude?.hot,F=['nm','em','ph','ag'];hot?.snapshot?.(()=>({v:7,s:st.s,q:st.q,a:st.a,o:st.o,t:st.taught,f:Object.fromEntries(F.map(i=>[i,$('#'+i).value])),c:$('#ok').checked}));
 async function start(d){d=d||{};if(d.o&&d.v===7)Object.assign(st.o,d.o);if(d.f)for(const i in d.f)if($('#'+i))$('#'+i).value=d.f[i];if(d.c!=null)$('#ok').checked=d.c;if(d.a?.length===Q.length){st.a=d.a;st.q=d.q|0;st.taught=!!d.t}app.dataset.at='intro';app.dataset.look='glass';
