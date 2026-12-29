@@ -50,4 +50,4 @@ export const Q=[[-1,'I have a higher goal in life that truly inspires me, and I 
 // [4,'I have a hobby that I truly enjoy.']
 // [5,'People feel comfortable and cared for when they are with me.']
 // [0,'I take time to notice the good things in my life.']
-export const A=['Strongly disagree','Disagree','In between','Agree','Strongly agree'];
+export const A=['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];

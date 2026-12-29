@@ -1,6 +1,6 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612291306';
-import {save,leaving,SAVING} from './save.js?v=2612291306';
-import {makeOrb,PAL,palette} from './orb.js?v=2612291306';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612291317';
+import {save,leaving,SAVING} from './save.js?v=2612291317';
+import {makeOrb,PAL,palette} from './orb.js?v=2612291317';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -32,7 +32,7 @@ async function load(){const pics=['gyfpune.svg','srmd.svg','him.webp'],jobs=[];
  $$('.scene img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612291306');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612291317');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);rest();if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -52,7 +52,7 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='ivory'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612291306');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612291317');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -195,7 +195,7 @@ var auto=0;const sl=$('#sl'),rg=$('#rg'),nx=$('#nx'),AUTO=2400,LOCK=750;let teac
 const segs=$$('#prog u');let full=0;
 function bar4(){const n=Math.min(st.q+(st.a[st.q]==null?0:1),st.fin?Q.length:Q.length-1),per=Q.length/4,now=Math.floor(n/per);segs.forEach((e,i)=>e.style.transform=`scaleX(${Math.min(1,Math.max(0,(n-i*per)/per))})`);$('#num').textContent=Math.round(n/Q.length*100)+'%';
  if(now>full&&!calm&&n%per===0)segs[now-1].parentNode.animate([{transform:'none',filter:'none'},{transform:'scaleY(2.1)',filter:'brightness(1.5)',offset:.4},{transform:'none',filter:'none'}],{duration:700,delay:380,easing:'ease-out'});full=now}
-function paint(){bar4();const v=drag??st.a[st.q];sl.classList.toggle('un',v==null&&demo==null);sl.style.setProperty('--x',(demo??v??2)/4);$('#ans').textContent=demo!=null?A[Math.round(demo)]:v==null?'Slide or tap':A[v];nx.disabled=v==null;const e=demo??v;$('.ends').children[0].classList.toggle('hot',e!=null&&e<.5);$('.ends').children[1].classList.toggle('hot',e!=null&&e>3.5)}
+function paint(){bar4();const v=drag??st.a[st.q];sl.classList.toggle('un',v==null&&demo==null);sl.style.setProperty('--x',(demo??v??2)/4);$('#ans').textContent=demo!=null?A[Math.round(demo)]:v==null?'Slide or tap':A[v];nx.disabled=v==null;const e=demo??v;$('.ends').style.setProperty('--x',(e??2)/4);$('.ends').children[0].classList.toggle('aside',e!=null&&e<.85);$('.ends').children[1].classList.toggle('aside',e!=null&&e>3.15);$('.ends').children[0].classList.toggle('hot',e!=null&&e<.5);$('.ends').children[1].classList.toggle('hot',e!=null&&e>3.5)}
 // Shows once, before the first answer: the handle glides to both ends by itself.
 function spot(m){const e=$('#spot');e.className=m||'';if(m!=='on')return;const p=$('[data-s=q]').getBoundingClientRect(),t=$('#ans').getBoundingClientRect(),b=$('.ends').getBoundingClientRect(),g=9*dims.u;e.style.top=t.top-p.top-g+'px';e.style.height=b.bottom-t.top+g*2.2+'px'}
 function teach(){if(st.taught||calm)return;const id=++teachId,t0=performance.now()+1700,K=[[0,2],[950,0],[1650,0],[3050,4],[3750,4],[4600,2]];sl.classList.add('teach');setTimeout(()=>{if(id===teachId)spot('on')},950);
@@ -279,6 +279,8 @@ function more(i){const w=W[i],m=$('#more');$('#mbg').src=`img/w-${w.k}.webp`;$('
   nud=setTimeout(()=>{deck.classList.remove('deal');if(!m.hidden&&!dg)cards[ord[0]].animate([{transform:'translateX(0px) rotate(0deg)'},{transform:`translateX(${-24*dims.u}px) rotate(-2.2deg)`,offset:.45},{transform:'translateX(0px) rotate(0deg)'}],{duration:820,easing:'ease-in-out'})},2100)}
  $('#mx').focus({preventScroll:true})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;const a=app.getBoundingClientRect(),r=b.getBoundingClientRect();from=[r.left-a.left+r.width/2,r.top-a.top+r.height/2];more(+b.dataset.more)});
+// The whole web can be tapped: the nearest wealth opens, even when the tap is on its colour or its dot
+$('#chart').addEventListener('click',e=>{if(e.target.closest('[data-more]'))return;const r=$('#chart').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;if(Math.hypot(x,y)>172*dims.u)return;const a=app.getBoundingClientRect();from=[e.clientX-a.left,e.clientY-a.top];more((Math.round(Math.atan2(x,-y)/(TAU/6))+6)%6)});
 $('#mx').onclick=async()=>{const m=$('#more');clearTimeout(nud);if(!calm)await m.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.95)'}],{duration:220,easing:'ease-in'}).finished;m.hidden=true;app.toggleAttribute('data-rv',TEST)};
 // Six cards: everyone sees all six, with their own score when they have one
 function six(){const known=st.a.every(x=>x!=null),s=scores();$('[data-s=six] h1').textContent=known?'Your six wealths':'The six wealths';$('#sl6').textContent='Tap any one to know more.';$('#sq').hidden=known;
