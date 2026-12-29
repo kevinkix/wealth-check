@@ -33,8 +33,8 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*(390./uRes.x);floa
    vec2 gp=mix(N.xy*4.0/(1.+z*.75),(p-uC)*.0125,uF)+vec2(uT*.06,0.),gi=floor(gp),gf=fract(gp)-.5;float h1=hash(gi+3.),h2=hash(gi+17.);vec2 so=gf-(vec2(h1,h2)-.5)*.62;float tw=pow(max(sin(uT*(1.5+h1*1.7)+h2*6.283),0.),7.)*step(.30,h2),st=.0052/(dot(so,so)+.0028)*.42+.0052/(abs(so.x)*abs(so.y)*30.+.0052)*exp(-length(so)*8.);c+=vec3(1.,.97,.90)*min(st,1.6)*tw*uS*smoothstep(.04,.35,z);}
   float fr=pow(1.-z,2.6);vec3 rim=mix(uP[0]*1.05+.14,uP[3]*.95+.10,smoothstep(-.7,.8,N.x*.6+N.y*.8));c=mix(c,rim*1.12,fr*.72);
   c+=mix(uP[2],vec3(1.),.25)*pow(max(dot(N,normalize(vec3(.35,.92,.18))),0.),7.)*.55;
-  vec2 b=N.xy-vec2(-.40,-.52);b=mat2(.79,-.61,.61,.79)*b;b.y+=b.x*b.x*.9;c+=smoothstep(.27,.17,abs(b.x))*smoothstep(.075,.035,abs(b.y))*vec3(.95,.97,1.)*.78;
-  c+=smoothstep(.055,.02,length((N.xy-vec2(-.10,-.70))*vec2(1.,1.5)))*.65;c+=pow(max(dot(N,normalize(vec3(.62,.38,1.))),0.),40.)*vec3(1.,.85,.88)*.20;
+  vec2 b=N.xy-vec2(-.40,-.52);b=mat2(.79,-.61,.61,.79)*b;b.y+=b.x*b.x*.9;c+=smoothstep(.27,.17,abs(b.x))*smoothstep(.075,.035,abs(b.y))*vec3(.95,.97,1.)*.78*(1.-uF*.80);
+  c+=smoothstep(.055,.02,length((N.xy-vec2(-.10,-.70))*vec2(1.,1.5)))*.65*(1.-uF*.80);c+=pow(max(dot(N,normalize(vec3(.62,.38,1.))),0.),40.)*vec3(1.,.85,.88)*.20;
   col=mix(col,c,smoothstep(1.+.9/max(uR,1.),1.-1.3/max(uR,1.),d));}
  col+=(hash(gl_FragCoord.xy+fract(uT))-.5)/160.;gl_FragColor=vec4(col,1.);}`;
 // five drop colours, then the two background colours
