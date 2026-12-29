@@ -1,5 +1,5 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290922';
-import {makeOrb,PAL,palette} from './orb.js?v=2612290922';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290940';
+import {makeOrb,PAL,palette} from './orb.js?v=2612290940';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -26,7 +26,7 @@ async function load(){await Promise.race([fresh(),wait(2500)]);const pics=['gyfp
  $$('.w img,.rel,.scene img,.player img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290922');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290940');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -46,7 +46,7 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='pearl'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290922');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290940');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -143,7 +143,7 @@ $$('.arena').forEach(e=>{const r=W.map(w=>`<img src="img/r-${w.k}.webp" alt="">`
 // When someone joins, the relics race round the drop and then settle
 let arB=0,arP=0,arT=0;
 function spinArena(now){const ad=Math.min(.05,(now-arT)/1000);arT=now;arB*=Math.exp(-ad*.95);arP+=ad*(.26+arB*6.5);const e=$('section.on .arena');if(!e)return;const b=e.getBoundingClientRect(),A=app.getBoundingClientRect(),u=dims.u,R=Math.min(b.width*.43,158*u),ry=Math.min(b.height*.29,82*u),[B,F]=e.children,L=live();
- W.forEach((_,i)=>{const a=(calm?0:arP)+i*TAU/6,z=Math.cos(a),s=.80+.24*z,front=z>0,t=`translate(${Math.sin(a)*R}px,${z*ry+Math.sin(now*.0011+i*2)*3*u}px) scale(${s})`;[B,F].forEach((l,k)=>{const c=l.children[i],on=front===!!k;c.style.visibility=on?'visible':'hidden';if(on){c.style.transform=t;c.style.filter=`brightness(${(.86+.34*z).toFixed(3)})`}})});
+ W.forEach((_,i)=>{const a=(calm?0:arP)+i*TAU/6,z=Math.cos(a),s=.80+.24*z,front=z>0,t=`translate(${Math.sin(a)*R}px,${z*ry+Math.sin(now*.0011+i*2)*3*u}px) scale(${s})`;[B,F].forEach((l,k)=>{const c=l.children[i],on=front===!!k;c.style.visibility=on?'':'hidden';if(on){c.style.transform=t;c.style.filter=`brightness(${(.86+.34*z).toFixed(3)})`}})});
  if(!L)return;const k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+A.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+A.top-b.top,soft=st.o.look!=='glass';
  if(soft){const r=L.N.r*k*.95,m=`radial-gradient(circle at ${ox}px ${oy}px,transparent ${r*.86}px,#000 ${r*1.06}px)`;B.style.clipPath='none';B.style.webkitMaskImage=B.style.maskImage=m}
  else{let p='';for(let i=0;i<=72;i++){const a=i/72*TAU,r=L.edge(a)*k;p+=`,${(ox+Math.sin(a)*r).toFixed(1)}px ${(oy-Math.cos(a)*r).toFixed(1)}px`}B.style.webkitMaskImage=B.style.maskImage='none';B.style.clipPath=`polygon(evenodd,-300px -300px,3000px -300px,3000px 3000px,-300px 3000px,-300px -300px${p},-300px -300px)`}}
@@ -165,11 +165,13 @@ function go(s){const old=st.s;if(s==='join')st.from=old==='result'?'result':'tit
 }
 // Details are taken once, at the start, for the questions and for the group
 let want='q';const digits=()=>$('#ph').value.replace(/\D/g,'').length,mailOk=()=>/^\S+@\S+\.\S+$/.test($('#em').value.trim()),known=()=>$('#nm').value.trim()&&digits()>=10&&mailOk();
-function enter(to){if(to==='join'&&known())return go('join');if(to==='join'||to==='details'){want=to==='join'?'join':'q';const g=want==='join';$('#dl').textContent=TRIAL?'This is a test version. Your details are not saved or sent yet.':g?'So that we can stay in touch with you.':'Your result will be sent to your email.';$('#ckr').hidden=g;$('#db').textContent=g?'Continue':'Begin';$('#e1').textContent='';return go('details')}go(to)}
+const begin=()=>{st.q=0;st.a.fill(null);st.t0=0;go('q')};
+// Never ask twice: a person who gave their details, or who already has a result, goes straight on
+function enter(to){if(to==='join'&&(known()||st.a.every(x=>x!=null)))return go('join');if(to==='details'&&known())return begin();if(to==='join'||to==='details'){want=to==='join'?'join':'q';const g=want==='join';$('#dl').textContent=TRIAL?'This is a test version. Your details are not saved or sent yet.':g?'So that we can stay in touch with you.':'Your result will be sent to your email.';$('#ckr').hidden=g;$('#db').textContent=g?'Continue':'Begin';$('#e1').textContent='';return go('details')}go(to)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)enter(b.dataset.go)});
 $('#jb').onclick=()=>{const f=st.from;go(f);if(f==='result'){st.r=1;page()}};
 $('#fd').onsubmit=e=>{e.preventDefault();const bad=!$('#nm').value.trim()?['nm','Please write your name.']:!mailOk()?['em','Please check your email.']:digits()<10?['ph','Please check your phone number.']:null;$('#e1').textContent=bad?bad[1]:'';if(bad){$('#'+bad[0]).focus();return}
- document.activeElement?.blur();if(want==='join')go('join');else{st.q=0;st.a.fill(null);go('q')}};
+ document.activeElement?.blur();if(want==='join')go('join');else begin()};
 $('#wa').onclick=()=>{const n=$('#nm').value.trim().split(' ')[0];$('#dh').textContent=n?`Welcome to the Alliance, ${n}`:'Welcome to the Alliance';$('#de').textContent=WHATSAPP?'See you in the group.':'The WhatsApp link will be added here soon.';setTimeout(()=>go('done'),WHATSAPP?500:120)};
 
 /* ---------- Questions ---------- */
@@ -228,7 +230,7 @@ function drawR(){const s=scores(),n=$('#nm').value.trim().split(' ')[0],l=lows(s
  $('#hex').innerHTML=spider(s);$('#axes').innerHTML=W.map((w,i)=>{const g=i*TAU/6,x=146*Math.sin(g),y=-(i%3?148:168)*Math.cos(g);return`<button class="ax" data-more="${i}" style="--c:${w.c};transform:translate(calc(var(--u)*${x}),calc(var(--u)*${y} - 50%))"><img class="rl" src="img/r-${w.k}.webp" alt=""><span>${w.n}</span><b>${num(s[i])}</b></button>`}).join('');
  $('#say').innerHTML=new Set(s).size===1?'All six are <b>in balance</b>.':`You are richest in <b>${W[top].n}</b>. There is most room to grow in <b>${W[l[0]].n}</b>.`;
  const G=st.o.score==='grades';$('#rows').innerHTML=W.map((w,i)=>`<button class="row z${s[i]>=8?2:s[i]>=5?1:0}" data-more="${i}" style="--p:${s[i]}"><img class="rl" src="img/r-${w.k}.webp" alt=""><span>${w.n}<svg viewBox="0 0 8 12" aria-hidden="true"><path d="m1.5 1.5 5 4.5-5 4.5"/></svg></span><b>${num(s[i])}</b><span class="tr"><i></i></span></button>`).join('')+`<div class="lv">${[['Needs care',G?'C':'0 to 5'],['Growing',G?'B':'5 to 8'],['Strong',G?'A, A+':'8 to 10']].map((x,i)=>`<span class="z${i}">${x[0]}<em>${x[1]}</em></span>`).join('')}</div>`}
-function page(){$$('.rp').forEach((e,i)=>{e.classList.toggle('on',i===st.r);e.classList.toggle('pre',i<st.r)});$$('#pg i').forEach((e,i)=>e.classList.toggle('on',i===st.r));$('.rp.on').scrollTop=0;$('#rn b').textContent=['See my scores','Join the GYF Community'][st.r];$('#rk').hidden=!st.r;$('#rb').textContent='Previous';$('#rb').style.visibility=st.r?'visible':'hidden';$('#tm').hidden=!!st.r||!st.tt||!TIMER;
+function page(){$$('.rp').forEach((e,i)=>{e.classList.toggle('on',i===st.r);e.classList.toggle('pre',i<st.r)});$$('#pg i').forEach((e,i)=>e.classList.toggle('on',i===st.r));$('.rp.on').scrollTop=0;$('#rn b').textContent=['See my scores','Join the GYF Community'][st.r];$('#rk').hidden=!st.r;$('#rb').textContent='Previous';$('#rb').style.visibility=st.r?'':'hidden';$('#tm').hidden=!!st.r||!st.tt||!TIMER;
  if(calm)return;const p=$('.rp.on');
  spid++;if(st.r===0){const s=scores(),go0=()=>{if(st.s!=='result'||st.r)return;$('#chart').style.opacity=$('#say').style.opacity='';if(st.o.chart==='spider')grow(s);else{$$('#hex .pt').forEach((e,i)=>e.animate([{transform:'scale(0)',opacity:0},{transform:'none',opacity:1}],{duration:1000,delay:300+i*110,easing:spring,fill:'backwards'}));$$('#axes .ax').forEach((e,i)=>e.animate([{opacity:0,scale:.5},{opacity:1,scale:1}],{duration:900,delay:200+i*110,easing:spring,fill:'backwards'}));rise([$('#say')],0,1500)}};
   // After the last question the web waits for the water, and comes out of its last drop
