@@ -151,14 +151,18 @@ $('#fj').onsubmit=e=>{e.preventDefault();const n=$('#jn').value.trim(),p=$('#jp'
 
 /* ---------- Questions ---------- */
 var auto=0;const sl=$('#sl'),rg=$('#rg'),nx=$('#nx'),AUTO=2400,LOCK=750;let teachId=0,held=false,turning=false;
-function paint(){const v=drag??st.a[st.q];sl.classList.toggle('un',v==null&&demo==null);sl.style.setProperty('--x',(demo??v??2)/4);$('#ans').textContent=demo!=null?A[Math.round(demo)]:v==null?'Slide or tap':A[v];nx.disabled=v==null;const e=demo??v;$('.ends').children[0].classList.toggle('hot',e!=null&&e<.5);$('.ends').children[1].classList.toggle('hot',e!=null&&e>3.5)}
+// The bar has four parts. A part is full when its last question is answered, and that is when the water comes.
+const segs=$$('#prog u');let full=0;
+function bar4(){const n=st.q+(st.a[st.q]==null?0:1),per=Q.length/4,now=Math.floor(n/per);segs.forEach((e,i)=>e.style.transform=`scaleX(${Math.min(1,Math.max(0,(n-i*per)/per))})`);$('#num').textContent=Math.round(n/Q.length*100)+'%';
+ if(now>full&&!calm&&n%per===0)segs[now-1].parentNode.animate([{transform:'none',filter:'none'},{transform:'scaleY(2.1)',filter:'brightness(1.5)',offset:.4},{transform:'none',filter:'none'}],{duration:700,delay:380,easing:'ease-out'});full=now}
+function paint(){bar4();const v=drag??st.a[st.q];sl.classList.toggle('un',v==null&&demo==null);sl.style.setProperty('--x',(demo??v??2)/4);$('#ans').textContent=demo!=null?A[Math.round(demo)]:v==null?'Slide or tap':A[v];nx.disabled=v==null;const e=demo??v;$('.ends').children[0].classList.toggle('hot',e!=null&&e<.5);$('.ends').children[1].classList.toggle('hot',e!=null&&e>3.5)}
 // Shows once, before the first answer: the handle glides to both ends by itself.
 function spot(m){const e=$('#spot');e.className=m||'';if(m!=='on')return;const p=$('[data-s=q]').getBoundingClientRect(),t=$('#ans').getBoundingClientRect(),b=$('.ends').getBoundingClientRect(),g=9*dims.u;e.style.top=t.top-p.top-g+'px';e.style.height=b.bottom-t.top+g*2.2+'px'}
 function teach(){if(st.taught||calm)return;const id=++teachId,t0=performance.now()+1700,K=[[0,2],[950,0],[1650,0],[3050,4],[3750,4],[4600,2]];sl.classList.add('teach');setTimeout(()=>{if(id===teachId)spot('on')},950);
  (function step(n){if(id!==teachId)return;const t=n-t0;if(t>=4600){st.taught=true;stopTeach();spot('soft');paint();return}if(t>=0){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const[a,x]=K[i],[b,y]=K[i+1],p=Math.min(1,(t-a)/(b-a)),e=p*p*(3-2*p);demo=x+(y-x)*e;paint()}requestAnimationFrame(step)})(performance.now())}
 function stopTeach(){teachId++;demo=null;sl.classList.remove('teach');spot('')}
 function tint(){const p=palette(st.o.colour==='rotate'?TURN[st.q%TURN.length]:st.o.colour,(st.a[st.q]??2)/4),c=x=>`rgb(${x.map(y=>Math.round(Math.min(1,y)*255)).join(' ')})`;[1,2,3].forEach(i=>app.style.setProperty('--p'+i,c(p[i])))}
-function showQ(still){tint();words($('#qt'),Q[st.q][1]);if(still)$$('#qt span').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));$('#num').innerHTML=`<b>${st.q+1}</b>/${Q.length}`;$('#prog i').style.width=(st.q+1)/Q.length*100+'%';$('#qb').textContent=st.q?'Previous':'Back';rg.value=st.a[st.q]??2;drag=null;fillStop();nx.lastChild.textContent=st.q===Q.length-1?'See my result':'Next';
+function showQ(still){tint();words($('#qt'),Q[st.q][1]);if(still)$$('#qt span').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));$('#qb').textContent=st.q?'Previous':'Back';rg.value=st.a[st.q]??2;drag=null;fillStop();nx.lastChild.textContent=st.q===Q.length-1?'See my result':'Next';
  // A short pause so that a second tap cannot answer the next question by mistake
  sl.classList.add('lock');setTimeout(()=>sl.classList.remove('lock'),LOCK);kick(.55);paint();if(!st.q&&st.a[0]==null)teach()}
 const fillStop=()=>nx.firstChild.getAnimations().forEach(a=>a.cancel());
@@ -221,7 +225,7 @@ deck.addEventListener('pointermove',e=>{if(!dg)return;const n=performance.now();
 const drop=e=>{if(!dg)return;const{c,d,v}=dg;dg=null;c.style.transition='';const land=d+v*160;if(e.type==='pointerup'&&Math.abs(d)<6)toss(-1);else if(e.type==='pointerup'&&Math.abs(land)>80*dims.u)toss(Math.sign(land));else lay()};
 deck.addEventListener('pointerup',drop);deck.addEventListener('pointercancel',drop);
 deck.addEventListener('keydown',e=>{settle();if(['ArrowRight','ArrowLeft','Enter',' '].includes(e.key)){e.preventDefault();toss(e.key==='ArrowRight'?1:-1)}});
-function more(i){const w=W[i],m=$('#more');$('#mbg').src=`img/w-${w.k}.webp`;$('#mr').src=`img/r-${w.k}.webp`;$('#mt').textContent=w.n;$('#mm').textContent=w.m;$('#mw').href=link(w.t);$('#mk').innerHTML=`<small>Know more about</small>${w.n} Wealth`;
+function more(i){const w=W[i],m=$('#more');$('#mbg').src=`img/w-${w.k}.webp`;$('#mr').src=`img/r-${w.k}.webp`;$('#mt').textContent=w.n;$('#mm').textContent=w.m;$('#mw').href=link(w.t);$('#mk').innerHTML=`${w.n}<br>Wealth`;
  deck.innerHTML=w.tips.slice(0,3).map((t,n)=>`<div class="tc"><h3>${t[0]}</h3><p>${t[1]}</p><span>${n+1} of 3</span><img src="img/r-${w.k}.webp" alt=""></div>`).join('');cards=[...deck.children];ord=[0,1,2];dg=null;m.hidden=false;lay();app.removeAttribute('data-rv');
  clearTimeout(nud);deck.classList.add('deal');if(calm)deck.classList.remove('deal');else{const A=(e,k,o)=>e.animate(k,{easing:ease,fill:'backwards',...o});m.style.transformOrigin=`${from[0]}px ${from[1]}px`;m.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:420,easing:ease});
   A($('#mbg'),[{transform:'scale(1.28)'},{transform:'scale(1.02)'}],{duration:1900});A($('#mr'),[{opacity:0,transform:'translateY(18%) scale(.55) rotate(-16deg)'},{opacity:1,transform:'none'}],{duration:1150,delay:120});A($('#mt'),[{opacity:0,transform:'translateY(-40%)'},{opacity:1,transform:'none'}],{duration:950,delay:330});A($('#mm'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:850,delay:470});
