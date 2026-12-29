@@ -1,6 +1,6 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612291225';
-import {save,leaving,SAVING} from './save.js?v=2612291225';
-import {makeOrb,PAL,palette} from './orb.js?v=2612291225';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612291306';
+import {save,leaving,SAVING} from './save.js?v=2612291306';
+import {makeOrb,PAL,palette} from './orb.js?v=2612291306';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -32,7 +32,7 @@ async function load(){const pics=['gyfpune.svg','srmd.svg','him.webp'],jobs=[];
  $$('.scene img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612291225');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612291306');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);rest();if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -52,7 +52,7 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='ivory'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612291225');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612291306');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -108,17 +108,17 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(
 const scenes=$$('.scene');let busy=false;
 const G0='drop-shadow(0 0 1.5px rgba(255,220,170,.6)) drop-shadow(0 0 26px rgba(255,190,90,.6))';
 const IN={flame:[{opacity:0,transform:'scale(.7)',filter:'blur(14px) '+G0},{opacity:1,transform:'none',filter:'blur(0) '+G0}],him:[{opacity:0,transform:'translateY(9%) scale(1.10)'},{opacity:1,transform:'none'}],gd:[{opacity:0,transform:'translateY(62%)'},{opacity:1,transform:'none'}]};
-const OUT={him:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(3%) scale(1.16)'}],gd:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-30%) scale(1.05)'}]},LATE={gd:240,him:0,based:760,sat:900,by:1040};
+const OUT={him:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(3%) scale(1.16)'}],gd:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-30%) scale(1.05)'}]},LATE={him:0,based:90,sat:170,by:250,gd:300};
 const parts=j=>[...scenes[j].querySelectorAll('img,p,.golbig')],cls=c=>c.classList[0];
 function scene(i){scenes.forEach((s,j)=>parts(j).forEach((c,n)=>{c.getAnimations().forEach(a=>a.cancel());const P=c.tagName==='P',k=cls(c);
-  if(j===i)c.animate(calm?[{opacity:0},{opacity:1}]:IN[k]||[{opacity:0,transform:P?'translateY(24px)':'scale(.86)',filter:'blur(12px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:i===2?1500:1200,delay:i===2?(LATE[k]??0)+160:(i?320:900)+n*210,easing:ease,fill:'both'});
+  if(j===i)c.animate(calm?[{opacity:0},{opacity:1}]:IN[k]||[{opacity:0,transform:P?'translateY(24px)':'scale(.86)',filter:'blur(12px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:i===2?(P?760:1000):1200,delay:i===2?(LATE[k]??0)+40:(i?320:900)+n*210,easing:ease,fill:'both'});
   else if(j===i-1)leave(c)}));
  if(stage){stage.S.logo=i===1;if(i===1){stage.reveal(true)}aimStage()}}
 const leave=c=>c.animate(calm?[{opacity:1},{opacity:0}]:OUT[cls(c)]||[{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'scale(1.2)',filter:'blur(12px)'}],{duration:430,easing:'ease-in',fill:'both'});
 // The layers drift apart slowly, and follow a finger, so the picture has real depth
 const bk=$('.bk'),fr=$('.fr');
 function depth(now){if(st.i!==2||calm)return;const N=stage?.N,x=Math.sin(now*.00052)*.75+(N?.tx||0)*1.6,y=Math.cos(now*.00041)*.6+(N?.ty||0)*1.2,u=dims.u;bk.style.transform=`translate(${-x*7*u}px,${-y*5*u}px)`;fr.style.transform=`translate(${x*5*u}px,${y*2.2*u}px) scale(1.02)`}
-$('#tapall').onclick=async()=>{if(busy)return;busy=true;if(st.i<2){st.i++;scene(st.i);if(stage){stage.N.speed=9;stage.N.open=.16}await wait(620);busy=false}
+$('#tapall').onclick=async()=>{if(busy)return;busy=true;if(st.i<2){st.i++;scene(st.i);if(stage){stage.N.speed=9;stage.N.open=.16}/* he stays long enough to be seen, even when someone taps twice */if(st.i===2&&!calm)$('#hint').animate([{opacity:0},{opacity:0,offset:.72},{opacity:1}],{duration:1500});await wait(st.i===2?1150:620);busy=false}
  else{if(titleReady){app.dataset.wait=1;await Promise.race([titleReady,wait(12000)]);delete app.dataset.wait}parts(2).forEach(leave);if(stage){stage.S.open=3.2;stage.N.speed=10}await wait(520);go('title');busy=false}};
 
 /* ---------- Title: one world, one relic, always together ---------- */
@@ -258,7 +258,7 @@ $('#rn').onclick=()=>{if(st.r<1){st.r++;page()}else enter('join','End')};$('#rb'
 
 /* ---------- Inside a wealth: a brief, three tip cards to swipe, and the video ---------- */
 const deck=$('#deck');let cards=[],ord=[],dg=null,from=[195,400];
-function lay(){ord.forEach((c,p)=>{const e=cards[c];if(e.out)return;e.style.zIndex=3-p;e.style.transform=p?`translateY(${p*11*dims.u}px) scale(${1-p*.05}) rotate(${p===1?1.8:-2}deg)`:'none';e.setAttribute('aria-hidden',p>0)})}
+function lay(){ord.forEach((c,p)=>{const e=cards[c];if(e.out)return;e.style.zIndex=3-p;e.style.transform=p?`translateY(${p*11*dims.u}px) scale(${1-p*.05}) rotate(${p===1?1.8:-2}deg)`:'none';e.setAttribute('aria-hidden',p>0)});$('#tn').textContent=`${(ord[0]??0)+1} of 3`}
 // The top card leaves in the direction of the swipe and comes back under the deck
 function toss(dir){const e=cards[ord[0]];if(e.out)return;e.out=true;ord.push(ord.shift());e.style.transition='transform .26s cubic-bezier(.3,.6,.6,1)';e.style.zIndex=9;e.style.transform=`translate(${dir*108}%,${6*dims.u}px) rotate(${dir*9}deg)`;lay();
  setTimeout(()=>{e.out=false;e.style.transition='';lay()},calm?0:250)}
@@ -268,13 +268,13 @@ deck.addEventListener('pointermove',e=>{if(!dg)return;const n=performance.now();
 const drop=e=>{if(!dg)return;const{c,d,v}=dg;dg=null;c.style.transition='';const land=d+v*160;if(e.type==='pointerup'&&Math.abs(d)<6)toss(-1);else if(e.type==='pointerup'&&Math.abs(land)>80*dims.u)toss(Math.sign(land));else lay()};
 deck.addEventListener('pointerup',drop);deck.addEventListener('pointercancel',drop);
 deck.addEventListener('keydown',e=>{settle();if(['ArrowRight','ArrowLeft','Enter',' '].includes(e.key)){e.preventDefault();toss(e.key==='ArrowRight'?1:-1)}});
-function more(i){const w=W[i],m=$('#more');$('#mbg').src=`img/w-${w.k}.webp`;$('#mr').src=`img/r-${w.k}.webp`;$('#mt').textContent=w.n;$('#mm').textContent=w.m;$('#mw').href=link(w.t);$('#mk').textContent=w.n+' Wealth';
- deck.innerHTML=w.tips.slice(0,3).map((t,n)=>`<div class="tc"><h3>${t[0]}</h3><p>${t[1]}</p><span>${n+1} of 3</span><img src="img/r-${w.k}.webp" alt=""></div>`).join('');cards=[...deck.children];ord=[0,1,2];dg=null;m.hidden=false;lay();app.removeAttribute('data-rv');
+function more(i){const w=W[i],m=$('#more');$('#mbg').src=`img/w-${w.k}.webp`;$('#mr').src=`img/r-${w.k}.webp`;$('#mt').textContent=w.n;$('#mm').textContent=w.m;$('#mw').href=link(w.t);$('#mk').innerHTML=`${w.n}<br>Wealth`;
+ deck.innerHTML=w.tips.slice(0,3).map((t,n)=>`<div class="tc"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');cards=[...deck.children];ord=[0,1,2];dg=null;m.hidden=false;lay();app.removeAttribute('data-rv');
  clearTimeout(nud);deck.classList.add('deal');if(calm)deck.classList.remove('deal');else{const A=(e,k,o)=>e.animate(k,{easing:ease,fill:'backwards',...o});m.style.transformOrigin=`${from[0]}px ${from[1]}px`;m.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:420,easing:ease});
   A($('#mbg'),[{transform:'scale(1.28)'},{transform:'scale(1.02)'}],{duration:1900});A($('#mr'),[{opacity:0,transform:'translateY(18%) scale(.55) rotate(-16deg)'},{opacity:1,transform:'none'}],{duration:1150,delay:120});A($('#mt'),[{opacity:0,transform:'translateY(-40%)'},{opacity:1,transform:'none'}],{duration:950,delay:330});A($('#mm'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:850,delay:470});
   // The three cards are dealt one after another, the last one on top
-  const end=cards.map(c=>c.style.transform);cards.forEach((c,n)=>A(c,[{opacity:0,transform:`translateY(${dims.h*.42}px) rotate(${[5,-7,8][n]}deg)`},{opacity:1,transform:`translateY(${dims.h*.2}px) rotate(${[3,-4,5][n]}deg)`,offset:.3},{opacity:1,transform:end[n]==='none'?'translateY(0px) rotate(0deg)':end[n]}],{duration:820,delay:480+(2-n)*120}));
-  A($('#mw'),[{opacity:0,transform:'translateY(46px)'},{opacity:1,transform:'none'}],{duration:850,delay:760});
+  const end=cards.map(c=>c.style.transform);cards.forEach((c,n)=>A(c,[{opacity:0,transform:`translateY(${dims.h*.42}px) rotate(${[5,-7,8][n]}deg)`},{opacity:1,transform:`translateY(${dims.h*.2}px) rotate(${[3,-4,5][n]}deg)`,offset:.3},{opacity:1,transform:end[n]==='none'?'translateY(0px) rotate(0deg)':end[n]}],{duration:820,delay:640+(2-n)*110}));
+  A($('#mw'),[{opacity:0,transform:'translateY(46px) scale(.96)'},{opacity:1,transform:'none'}],{duration:850,delay:400});A($('#tl'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:700,delay:620});
   // One small nudge shows that the cards can be swiped. It never runs when someone has already touched them.
   nud=setTimeout(()=>{deck.classList.remove('deal');if(!m.hidden&&!dg)cards[ord[0]].animate([{transform:'translateX(0px) rotate(0deg)'},{transform:`translateX(${-24*dims.u}px) rotate(-2.2deg)`,offset:.45},{transform:'translateX(0px) rotate(0deg)'}],{duration:820,easing:'ease-in-out'})},2100)}
  $('#mx').focus({preventScroll:true})}

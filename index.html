@@ -15,8 +15,8 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 #load p{position:absolute;margin:0;text-align:center}#lp{font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}#lt{top:calc(50% + min(38vw,22vh));left:0;right:0}
 </style>
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=2612291225">
-<link rel="modulepreload" href="app.js?v=2612291225"><link rel="modulepreload" href="content.js?v=2612291225"><link rel="modulepreload" href="save.js?v=2612291225"><link rel="modulepreload" href="orb.js?v=2612291225"><link rel="modulepreload" href="stage.js?v=2612291225"><link rel="modulepreload" href="lib/three.min.js"></head>
+<link rel="stylesheet" href="app.css?v=2612291306">
+<link rel="modulepreload" href="app.js?v=2612291306"><link rel="modulepreload" href="content.js?v=2612291306"><link rel="modulepreload" href="save.js?v=2612291306"><link rel="modulepreload" href="orb.js?v=2612291306"><link rel="modulepreload" href="stage.js?v=2612291306"><link rel="modulepreload" href="lib/three.min.js"></head>
 <body>
 <div id="load" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><g id="lg"></g></svg><p id="lp">0</p><p id="lt">Getting your six worlds ready</p></div>
 <main id="app">
@@ -27,7 +27,7 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
   <div class="scene" data-i="0"><img class="flame" src="img/srmd.svg" alt="Shrimad Rajchandra Mission Dharampur"><p class="srmd">SRMD</p><img class="gyf" src="img/gyfpune.svg" alt="GYF Global Youth Festival, Pune Edition"></div>
   <div class="scene" data-i="1"><p class="pres">presents</p><div class="golbig" id="lb0" role="img" aria-label="Game of Life"></div></div>
   <div class="scene full" data-i="2"><div class="lay bk"><p class="based">Based on the wisdom talk</p><p class="sat">“Live a Wealthy World-Class Life”</p><p class="by">by</p><p class="gd"><span>Pujya</span><span>Gurudevshri</span></p></div><div class="lay fr"><img class="him" src="img/him.webp" alt="Pujya Gurudevshri giving a wisdom talk"></div></div>
-  <p class="hint"><i></i>Tap</p>
+  <p class="hint" id="hint"><i></i>Tap</p>
 </section>
 
 <section data-s="title" data-t="b" aria-label="Game of Life">
@@ -67,8 +67,9 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 
 <div id="more" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><img class="mbg" id="mbg" alt=""><button class="back" id="mx">Close</button>
  <div class="mh"><img class="rr" id="mr" alt=""><h1 id="mt"></h1></div><p class="m" id="mm"></p>
- <div id="deck" tabindex="0" role="group" aria-label="Three tips. Swipe for the next one."></div>
- <a id="mw" aria-label="Watch Pujya Gurudevshri’s wisdom talk on this wealth" target="_blank" rel="noopener"><span class="mhim"><img src="img/him.webp" alt=""></span><span class="mtx"><small>Know more about</small><b id="mk"></b></span><i class="mpl"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg></i></a></div>
+ <a id="mw" aria-label="Watch Pujya Gurudevshri’s wisdom talk on this wealth" target="_blank" rel="noopener"><span class="mhim"><img src="img/him.webp" alt=""></span><span class="mtx"><small>Know more about</small><b id="mk"></b></span><i class="mpl"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg></i></a>
+ <div class="tips" id="tl"><h2>Tips to improve</h2><span id="tn" aria-live="polite">1 of 3</span></div>
+ <div id="deck" tabindex="0" role="group" aria-label="Three tips. Swipe for the next one."></div></div>
 
 <section data-s="join" aria-label="Mastermind Alliance"><div class="pad col">
   <button class="back r" id="jb">Back</button><div class="slot grow arena" data-m="arena" id="arena"></div>
@@ -83,4 +84,4 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 <p id="tm" hidden></p>
 <button id="rv" aria-haspopup="dialog">Options</button>
 <div id="sheet" hidden role="dialog" aria-label="Options for review"><p>For your review only. This will not be on the final site.</p><div id="opts"></div></div>
-</main><script type="module" src="app.js?v=2612291225"></script></body></html>
+</main><script type="module" src="app.js?v=2612291306"></script></body></html>
