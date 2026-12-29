@@ -204,3 +204,5 @@ form{margin-top:calc(var(--u)*16)}.f{display:flex;flex-direction:column;flex:1;m
 /* The words on these cards always fit between the picture and the arrow, on every width */
 .tc2 .go,.wa .go,.tc2 .em,.wa .bub{flex:none}.tc2 span,.wa span{min-width:0}
 .tc2 b{font-size:min(calc(var(--u)*18.5),4.45cqw)}.lead2 b{font-size:min(calc(var(--u)*19.5),4.7cqw)}.wa b{font-size:min(calc(var(--u)*18.5),4.45cqw)}.tc2 small,.wa small{font-size:min(max(12.5px,calc(var(--u)*13.5)),3.3cqw)}
+/* A soft gradient inside each colour, from deeper to brighter. The orange starts from a warm red-orange, so it never reads as gold. */
+.z0{--zd:#d23c66}.z1{--zd:#ee5f2b}.z2{--zd:#17a37f}
