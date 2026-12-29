@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
 const clock=s=>{const h=s/3600|0,m=(s%3600)/60|0,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`},link=s=>`${VIDEO}&t=${s}s`;
-const SAMPLE=[[3,3,3,3],[2,2,2,1],[4,3,4,3],[3,2,3,2],[2,2,3,2],[4,3,3,3]]; // for the review menu
+const SAMPLE=[[3,3,3],[2,2,1],[4,3,4],[3,2,3],[2,2,3],[4,3,3]]; // for the review menu
 // On the public address, the review button and the timer show only with ?test at the end of the link
 const TEST=!/github\.io$/.test(location.hostname)||/[?&]test/.test(location.search);
 // While this is true, the pages say honestly that nothing is saved. Make it false when emails and joining are connected.
@@ -51,7 +51,7 @@ function behind(){const L=live();if(st.o.look!=='glass'||!L){cut(null);dim(fl?$(
  const el=st.s==='q'?$('#qt'):st.s==='details'?$('[data-s=details] h1'):null;if(!el){cut(null);return}const r=rect(el),R=L.N.r*1.16;cut(L.N.y-R<r.y+r.h/2+4&&L.N.y+R>r.y-r.h/2-4?el:null,L)}
 
 /* ---------- Water moment: a short breath between questions ---------- */
-let fl=null;const WAVE={4:'Getting to know you',10:'Making sense of it',16:'Almost there',24:'Putting it all together'},EXP=720,BACK=880;let HOLD=1180;
+let fl=null;const WAVE={4:'Getting to know you',10:'Making sense of it',15:'Almost there',[Q.length-1]:'Putting it all together'},EXP=720,BACK=880;let HOLD=1180;
 function flood(txt,mid){if(calm||!live()){mid();return}clearTimeout(auto);const L=live();fl={t:performance.now(),r:L.N.r,x:L.N.x,y:L.N.y,mid,step:0};app.dataset.fl=1;kick(1);
  const w=$('#flw');w.textContent='';w.setAttribute('aria-label',txt);txt.split(' ').forEach((t,i)=>{if(i)w.append(' ');const o=document.createElement('span');o.setAttribute('aria-hidden','true');[...t].forEach(ch=>{const e=document.createElement('span');e.textContent=ch;o.append(e)});w.append(o)});
  fl.L=[...w.querySelectorAll('span span')];fl.L.forEach((e,i)=>{e.animate([{opacity:0,transform:'translateY(.7em) scale(.7)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:620,delay:EXP*.62+i*22,easing:ease,fill:'both'});e.animate([{translate:'0 -.045em'},{translate:'0 .055em'}],{duration:850,delay:EXP*.62+i*70,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})})}
@@ -171,8 +171,8 @@ addEventListener('pointerup',()=>{if(!held)return;held=false;sl.classList.remove
 addEventListener('pointercancel',()=>{if(!held)return;held=false;drag=null;sl.classList.remove('dn');paint()});
 nx.onclick=next;$('#qb').onclick=()=>{st.q?turn(-1):go('details')};
 
-/* ---------- Scores: four answers, 16 points, shown out of 10 to the nearest quarter ---------- */
-const scores=()=>W.map((_,w)=>Math.floor(Q.reduce((s,q,i)=>s+(q[0]===w?st.a[i]??0:0),0)/1.6*4+.5)/4),grade=x=>x>=9?'A+':x>=8?'A':x>=5?'B':'C';
+/* ---------- Scores: every wealth's answers, shown out of 10 to the nearest quarter ---------- */
+const scores=()=>W.map((_,w)=>{const n=Q.filter(q=>q[0]===w).length;return Math.floor(Q.reduce((s,q,i)=>s+(q[0]===w?st.a[i]??0:0),0)/(4*n)*40+.5)/4}),grade=x=>x>=9?'A+':x>=8?'A':x>=5?'B':'C';
 const num=x=>st.o.score==='grades'?grade(x):`${x}`;
 const lows=s=>s.map((x,i)=>[x,i]).sort((a,b)=>a[0]-b[0]).slice(0,2).map(x=>x[1]);
 const pt=(i,r)=>[r*Math.sin(i*TAU/6),-r*Math.cos(i*TAU/6)],poly=f=>'M'+[...Array(6)].map((_,i)=>pt(i,f(i)).map(n=>n.toFixed(1)).join(' ')).join('L')+'Z',R0=108;
@@ -221,7 +221,7 @@ deck.addEventListener('pointermove',e=>{if(!dg)return;const n=performance.now();
 const drop=e=>{if(!dg)return;const{c,d,v}=dg;dg=null;c.style.transition='';const land=d+v*160;if(e.type==='pointerup'&&Math.abs(d)<6)toss(-1);else if(e.type==='pointerup'&&Math.abs(land)>80*dims.u)toss(Math.sign(land));else lay()};
 deck.addEventListener('pointerup',drop);deck.addEventListener('pointercancel',drop);
 deck.addEventListener('keydown',e=>{settle();if(['ArrowRight','ArrowLeft','Enter',' '].includes(e.key)){e.preventDefault();toss(e.key==='ArrowRight'?1:-1)}});
-function more(i){const w=W[i],m=$('#more');$('#mbg').src=`img/w-${w.k}.webp`;$('#mr').src=`img/r-${w.k}.webp`;$('#mt').textContent=w.n;$('#mm').textContent=w.m;$('#mw').href=link(w.t);$('#mk').textContent=`Know more about ${w.n}`;
+function more(i){const w=W[i],m=$('#more');$('#mbg').src=`img/w-${w.k}.webp`;$('#mr').src=`img/r-${w.k}.webp`;$('#mt').textContent=w.n;$('#mm').textContent=w.m;$('#mw').href=link(w.t);$('#mk').innerHTML=`<small>Know more about</small>${w.n} Wealth`;
  deck.innerHTML=w.tips.slice(0,3).map((t,n)=>`<div class="tc"><h3>${t[0]}</h3><p>${t[1]}</p><span>${n+1} of 3</span><img src="img/r-${w.k}.webp" alt=""></div>`).join('');cards=[...deck.children];ord=[0,1,2];dg=null;m.hidden=false;lay();app.removeAttribute('data-rv');
  clearTimeout(nud);deck.classList.add('deal');if(calm)deck.classList.remove('deal');else{const A=(e,k,o)=>e.animate(k,{easing:ease,fill:'backwards',...o});m.style.transformOrigin=`${from[0]}px ${from[1]}px`;m.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:420,easing:ease});
   A($('#mbg'),[{transform:'scale(1.28)'},{transform:'scale(1.02)'}],{duration:1900});A($('#mr'),[{opacity:0,transform:'translateY(18%) scale(.55) rotate(-16deg)'},{opacity:1,transform:'none'}],{duration:1150,delay:120});A($('#mt'),[{opacity:0,transform:'translateY(-40%)'},{opacity:1,transform:'none'}],{duration:950,delay:330});A($('#mm'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:850,delay:470});

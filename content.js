@@ -32,12 +32,18 @@ export const W=[
   ['Do small, unnoticed acts of kindness','Give your time and effort too. You receive more than you give.',5455],
   ['Stick to your true nature','A flower gives fragrance wherever it is. Let people find peace, love and compassion in you.',5516]]}];
 export const VIDEO='https://www.youtube.com/watch?v=_pZcj_2aLQQ';
-// w = which wealth the question belongs to (-1 is the opening question and is not scored).
-export const Q=[[-1,'I have a higher goal in life that truly inspires me, and I am living towards it.'],
+// w = which wealth the question belongs to (-1 is an opening question and is not scored).
+export const Q=[[-1,'I have a higher goal in life that truly inspires me, and I am living towards it.'],[-1,'My values guide my choices, and not what people will say.'],
 [1,'I eat what is good for me, and not only what tastes good.'],[5,'I often look for chances to make someone’s life better.'],[3,'I keep improving my skills and the way I work.'],[2,'I express my love and care openly to my loved ones.'],
-[0,'I give time to knowing myself, and not only the world outside.'],[4,'I make time for fun every day, instead of staying stressed.'],[2,'I listen to understand people, before I give my opinion.'],[1,'Even when life is busy, I make time to exercise and rest well.'],
+[0,'I give time to knowing myself, and not only the world outside.'],[4,'I make time for fun every day, instead of staying stressed.'],[1,'Even when life is busy, I make time to exercise and rest well.'],
 [3,'I treat my career as a mission to make a difference, and not just as a way to earn.'],[5,'Even on a difficult day, I can stay kind.'],[0,'I do not pretend to be someone I am not.'],[4,'I look at the world with curiosity, like a child does.'],
 [2,'My loved ones would say that I give them both quality and quantity time.'],[1,'I often spend time in nature to refresh my mind.'],[3,'I have a clear financial plan, and I follow it.'],[5,'Making others happy makes me happy.'],
-[0,'When something goes wrong, I look at it in a way that helps me grow, instead of harbouring negativity.'],[4,'I often step out of my comfort zone to grow.'],[1,'I consider myself a disciplined person.'],[2,'I value being kind and loving over being right.'],
-[3,'I take bold but well-planned risks to grow in my career.'],[4,'I have a hobby that I truly enjoy.'],[5,'People feel comfortable and cared for when they are with me.'],[0,'I take time to notice the good things in my life.']];
+[0,'When something goes wrong, I look at it in a way that helps me grow, instead of harbouring negativity.'],[4,'I often step out of my comfort zone to grow.'],[2,'I value being kind and loving over being right.']];
+// Kept aside when we went from 25 to 20 questions. To bring one back, move its line up into Q. The scores adjust by themselves.
+// [2,'I listen to understand people, before I give my opinion.']
+// [1,'I consider myself a disciplined person.']
+// [3,'I take bold but well-planned risks to grow in my career.']
+// [4,'I have a hobby that I truly enjoy.']
+// [5,'People feel comfortable and cared for when they are with me.']
+// [0,'I take time to notice the good things in my life.']
 export const A=['Strongly disagree','Disagree','In between','Agree','Strongly agree'];

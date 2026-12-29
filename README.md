@@ -1,6 +1,6 @@
 # Game of Life: Wealth Check
 
-A phone website for the Reflection Room at GYF Pune. It asks 25 short questions about six wealths, and shows where a person is strong and where they can grow.
+A phone website for the Reflection Room at GYF Pune. It asks 20 short questions about six wealths, and shows where a person is strong and where they can grow.
 
 Live site: https://kevinkix.github.io/wealth-check/
 
@@ -12,6 +12,8 @@ Test link, with the Options button and the timer: https://kevinkix.github.io/wea
 - `index.html`: the pages and their text
 - `app.css`: colours, sizes and spacing
 - `app.js`: what happens on each tap
+
+The site uses 20 of the 26 questions we wrote. The other 6 are kept aside at the end of `content.js`, so any of them can be brought back.
 
 There is no build step. Change a file, and the site updates in a minute or two.
 

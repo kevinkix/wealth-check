@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Game of Life: Wealth Check</title>
-<meta name="claude:search" content="A phone website for the Game of Life reflection room at GYF Pune. It opens with a silk circle and a 3D Game of Life logo, shows a VR player looking into six worlds, then asks 25 self-reflection questions with a slider and a liquid drop. The result shows a six-point wealth chart, a score for each wealth, and a page inside each wealth with a brief, three tip cards and a video. Also called a wealth check, self-reflection quiz or spider chart quiz.">
+<meta name="claude:search" content="A phone website for the Game of Life reflection room at GYF Pune. It opens with a silk circle and a 3D Game of Life logo, shows a VR player looking into six worlds, then asks 20 self-reflection questions with a slider and a liquid drop. The result shows a six-point wealth chart, a score for each wealth, and a page inside each wealth with a brief, three tip cards and a video. Also called a wealth check, self-reflection quiz or spider chart quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="25 questions. Six wealths. See where you are truly rich.">
-<meta property="og:type" content="website"><meta property="og:title" content="Game of Life: Wealth Check"><meta property="og:description" content="25 questions. Six wealths. See where you are truly rich."><meta property="og:image" content="https://kevinkix.github.io/wealth-check/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://kevinkix.github.io/wealth-check/"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="20 questions. Six wealths. See where you are truly rich.">
+<meta property="og:type" content="website"><meta property="og:title" content="Game of Life: Wealth Check"><meta property="og:description" content="20 questions. Six wealths. See where you are truly rich."><meta property="og:image" content="https://kevinkix.github.io/wealth-check/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://kevinkix.github.io/wealth-check/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><meta name="apple-mobile-web-app-title" content="Wealth Check">
 <meta name="theme-color" content="#080a1f">
 <style>
@@ -33,7 +33,7 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
   <div id="worlds"></div><div class="ring" id="ring"></div><div class="shade"></div><div id="fly"></div>
   <div class="player" id="player"><img src="img/player2.webp" alt="A player in a VR headset, seen from behind, looking into the world in front of him"><div class="rim"></div></div>
   <div class="foot"></div><div class="tl" id="lb1" role="img" aria-label="Game of Life"></div>
-  <div class="acts"><button class="btn pri" data-go="details"><b>Take the Wealth Check</b><small>25 questions, about 5 minutes</small></button><button class="btn sec" data-go="join">Join the GYF Community</button></div>
+  <div class="acts"><button class="btn pri" data-go="details"><b>Take the Wealth Check</b><small>20 questions, about 4 minutes</small></button><button class="btn sec" data-go="join">Join the GYF Community</button></div>
 </section>
 <canvas id="stage" aria-hidden="true"></canvas>
 
@@ -66,7 +66,7 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 <div id="more" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><img class="mbg" id="mbg" alt=""><button class="back" id="mx">Close</button>
  <div class="mh"><img class="rr" id="mr" alt=""><h1 id="mt"></h1></div><p class="m" id="mm"></p>
  <div id="deck" tabindex="0" role="group" aria-label="Three tips. Swipe for the next one."></div>
- <a id="mw" target="_blank" rel="noopener"><span class="mhim"><img src="img/him.webp" alt=""></span><span class="mtx"><b id="mk"></b><span><i><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg></i>Watch Pujya Gurudevshri’s wisdom talk</span></span></a></div>
+ <a id="mw" aria-label="Watch Pujya Gurudevshri’s wisdom talk on this wealth" target="_blank" rel="noopener"><span class="mhim"><img src="img/him.webp" alt=""></span><span class="mtx"><b id="mk"></b><span><i><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg></i>Pujya Gurudevshri’s<br>wisdom talk</span></span></a></div>
 
 <section data-s="join" aria-label="Arena of Mastery"><div class="pad col">
   <button class="back r" id="jb">Back</button><div class="slot grow arena" data-m="arena" id="arena"></div>
