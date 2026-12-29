@@ -1,6 +1,6 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612291210';
-import {save,leaving,SAVING} from './save.js?v=2612291210';
-import {makeOrb,PAL,palette} from './orb.js?v=2612291210';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612291225';
+import {save,leaving,SAVING} from './save.js?v=2612291225';
+import {makeOrb,PAL,palette} from './orb.js?v=2612291225';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -32,7 +32,7 @@ async function load(){const pics=['gyfpune.svg','srmd.svg','him.webp'],jobs=[];
  $$('.scene img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612291210');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612291225');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);rest();if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -50,9 +50,9 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
  const b=rect(el),m=el.dataset.m,h=Math.max(Math.min(b.w,b.h)/2,46);T.x=b.x;T.y=b.y;const col=st.o.colour==='rotate'?(m==='q'?TURN[st.q%TURN.length]:'sunrise'):st.o.colour,v=demo??(m==='q'?drag??st.a[st.q]:m==='arena'?3:2.6),e=v==null?.42:v/4,z=m==='arena'?Math.min(h*.40,54*dims.u*dims.s):h*(.44+.54*e)*.94;T.v=e;
  if(k==='glass'){T.pv=v==null?.5:e;T.r=z;T.pal=col;const u=dims.u*dims.s; // close to the words, so that when it swells it comes a little in front of them
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
-  if(m==='q'&&st.fin)T.pal='pearl'}
+  if(m==='q'&&st.fin)T.pal='ivory'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612291210');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612291225');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -181,11 +181,12 @@ const keep=(status,more)=>{if(!fake&&known())save({...(status?{status}:{}),...pe
 document.addEventListener('visibilitychange',()=>{if(st.s!=='q'||st.fin||fake)return;if(document.hidden){lap(-1);leaving(soFar())}else lap(st.q)});
 const begin=()=>{fake=false;st.q=0;st.a.fill(null);st.t0=0;qs.fill(0);qOn=-1;go('q');keep('Started',{...soFar(),scores:null})};
 // Never ask twice: a person who gave their details, or who already has a result, goes straight on
-function enter(to){if(to==='join'&&(known()||st.a.every(x=>x!=null)))return go('join');if(to==='details'&&known())return begin();if(to==='join'||to==='details'){want=to==='join'?'join':'q';const g=want==='join';$('#dl').textContent=TRIAL?'This is a test version. Your details are not saved or sent yet.':g?'Saved for the GYF Pune team, so that we can stay in touch.':'Your details and answers are saved for the GYF Pune team.';$('#ckr').hidden=g;$('#db').textContent=g?'Continue':'Begin';$('#e1').textContent='';return go('details')}go(to)}
+let via='Title';
+function enter(to,by='Title'){if(to==='join')via=by;if(to==='join'&&(known()||st.a.every(x=>x!=null))){keep(null,{from:via});return go('join')}if(to==='details'&&known())return begin();if(to==='join'||to==='details'){want=to==='join'?'join':'q';const g=want==='join';$('#dl').textContent=TRIAL?'This is a test version. Your details are not saved or sent yet.':g?'Saved for the GYF Pune team, so that we can stay in touch.':'Your details and answers are saved for the GYF Pune team.';$('#ckr').hidden=g;$('#db').textContent=g?'Continue':'Begin';$('#e1').textContent='';return go('details')}go(to)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)enter(b.dataset.go)});
 $('#jb').onclick=()=>{const f=st.from;go(f);if(f==='result'){st.r=1;page()}};
 $('#fd').onsubmit=e=>{e.preventDefault();const bad=!$('#nm').value.trim()?['nm','Please write your name.']:!mailOk()?['em','Please check your email.']:digits()<10?['ph','Please check your phone number.']:null;$('#e1').textContent=bad?bad[1]:'';if(bad){$('#'+bad[0]).focus();return}
- document.activeElement?.blur();if(want==='join'){fake=false;keep('Joined only',{});go('join')}else begin()};
+ document.activeElement?.blur();if(want==='join'){fake=false;keep('Details only',{from:via});go('join')}else begin()};
 $('#wa').onclick=()=>{keep(null,{wa:true});const n=$('#nm').value.trim().split(' ')[0];$('#dh').textContent=n?`Welcome to the Alliance, ${n}`:'Welcome to the Alliance';$('#de').textContent=WHATSAPP?'See you in the group.':'The WhatsApp link will be added here soon.';setTimeout(()=>go('done'),WHATSAPP?500:120)};
 
 /* ---------- Questions ---------- */
@@ -253,7 +254,7 @@ function page(){$$('.rp').forEach((e,i)=>{e.classList.toggle('on',i===st.r);e.cl
 function showR(){drawR();page()}
 // Swipe between the result pages. The page after the scores is the invitation.
 let sw=null;$('.rps').addEventListener('touchstart',e=>{sw=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});$('.rps').addEventListener('touchend',e=>{if(!sw)return;const x=e.changedTouches[0].clientX-sw[0],y=e.changedTouches[0].clientY-sw[1];sw=null;if(Math.abs(x)<64||Math.abs(x)<Math.abs(y)*1.6)return;if(x<0)$('#rn').click();else if(st.r)$('#rb').click()},{passive:true});
-$('#rn').onclick=()=>{if(st.r<1){st.r++;page()}else enter('join')};$('#rb').onclick=()=>{if(st.r){st.r--;page()}};
+$('#rn').onclick=()=>{if(st.r<1){st.r++;page()}else enter('join','End')};$('#rb').onclick=()=>{if(st.r){st.r--;page()}};
 
 /* ---------- Inside a wealth: a brief, three tip cards to swipe, and the video ---------- */
 const deck=$('#deck');let cards=[],ord=[],dg=null,from=[195,400];

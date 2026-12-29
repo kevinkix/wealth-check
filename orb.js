@@ -31,11 +31,12 @@ void main(){vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)*(390./uRes.x);floa
    vec2 M=mix(N.xy,(p-uC)/235.,uF);float sw=dot(M,vec2(.80,.60)),b1=pow(.5+.5*sin(sw*3.1-uT*2.5),26.),b2=pow(.5+.5*sin(dot(M,vec2(-.55,.83))*4.3-uT*1.7+1.),34.);c=c*(1.+.14*uS)+(mix(uP[2],vec3(1.),.62)*b1*mix(.85,.34,uF)+mix(uP[1],vec3(1.),.5)*b2*mix(.34,.16,uF))*uS*(.35+.65*z);
    c+=mix(uP[2],vec3(1.),.35)*ca(M*2.1+vec2(uT*.04,uT*.03),uT*.6)*uS*uF*.27;
    vec2 gp=mix(N.xy*4.0/(1.+z*.75),(p-uC)*.0125,uF)+vec2(uT*.06,0.),gi=floor(gp),gf=fract(gp)-.5;float h1=hash(gi+3.),h2=hash(gi+17.);vec2 so=gf-(vec2(h1,h2)-.5)*.62;float tw=pow(max(sin(uT*(1.5+h1*1.7)+h2*6.283),0.),7.)*step(.30,h2),st=.0052/(dot(so,so)+.0028)*.42+.0052/(abs(so.x)*abs(so.y)*30.+.0052)*exp(-length(so)*8.);spk=min(st,1.6)*tw*uS*smoothstep(.04,.35,z);swp=b1;c+=vec3(1.,.97,.90)*spk;}
-  if(uL*uF>.01){ // Pearl: when it fills the screen it stays light, with soft folds, a slow play of colour and small gold sparks
-   vec2 M2=(p-uC)/235.;vec3 tn=c/max(max(c.r,max(c.g,c.b)),.08);float lm=clamp(dot(c,vec3(.3,.5,.2)),0.,1.);vec3 ir=.5+.5*cos(6.2832*(dot(M2,vec2(.34,.46))+fold*.42+uT*.045+vec3(0.,.33,.67)));
-   vec3 pl=mix(vec3(.985,.982,.992),tn,.08)*(.875+.125*smoothstep(.04,.75,lm))*vec3(1.,.994,.984);pl*=mix(vec3(1.),.90+.115*ir,.62);pl+=ca(M2*1.9+vec2(uT*.03,-uT*.02),uT*.55)*.085;pl=mix(pl,vec3(1.),swp*.45);pl=mix(pl,vec3(.93,.66,.22),clamp(spk*.95,0.,.88));c=mix(c,min(pl,vec3(1.)),uL*uF);}
-  float fr=pow(1.-z,2.6);vec3 rim=mix(uP[0]*1.05+.14,uP[3]*.95+.10,smoothstep(-.7,.8,N.x*.6+N.y*.8));c=mix(c,rim*1.12,fr*.72);
-  c+=mix(uP[2],vec3(1.),.25)*pow(max(dot(N,normalize(vec3(.35,.92,.18))),0.),7.)*.55;
+  float pk=uL*(.88+.12*uF);if(pk>.01){ // Pearl: it stays light, in only two colours: white, and shades of gold
+   vec2 M2=(p-uC)/235.;float lm=clamp(dot(c,vec3(.3,.5,.2)),0.,1.);
+   float q=dot(M2,vec2(.36,.50))+fold*.46+uT*.045,g=smoothstep(.34,1.,.5+.5*sin(6.2832*q)),v=pow(.5+.5*sin(6.2832*q+.55),14.);
+   vec3 pl=mix(vec3(1.,.996,.984),vec3(.930,.780,.520),g*.78);pl=mix(pl,vec3(.780,.570,.260),v*.50);pl*=mix(mix(.70,1.04,smoothstep(-.35,.95,sh)),1.,uF);pl+=ca(M2*1.9+vec2(uT*.03,-uT*.02),uT*.55)*vec3(.060,.055,.045);pl=mix(pl,vec3(1.,.995,.97),swp*.55);pl=mix(pl,vec3(.80,.53,.10),clamp(spk*.95,0.,.9));c=mix(c,min(pl,vec3(1.)),pk);}
+  float fr=pow(1.-z,2.6);vec3 rim=mix(uP[0]*1.05+.14,uP[3]*.95+.10,smoothstep(-.7,.8,N.x*.6+N.y*.8));c=mix(c,mix(rim*1.12,vec3(.86,.66,.34),uL),fr*.72*(1.-.35*uL));
+  c+=mix(uP[2],vec3(1.),.25)*pow(max(dot(N,normalize(vec3(.35,.92,.18))),0.),7.)*.55*(1.-uL);
   vec2 b=N.xy-vec2(-.40,-.52);b=mat2(.79,-.61,.61,.79)*b;b.y+=b.x*b.x*.9;c+=smoothstep(.27,.17,abs(b.x))*smoothstep(.075,.035,abs(b.y))*vec3(.95,.97,1.)*.78*(1.-uF*.80);
   c+=smoothstep(.055,.02,length((N.xy-vec2(-.10,-.70))*vec2(1.,1.5)))*.65*(1.-uF*.80);c+=pow(max(dot(N,normalize(vec3(.62,.38,1.))),0.),40.)*vec3(1.,.85,.88)*.20;
   col=mix(col,c,smoothstep(1.+.9/max(uR,1.),1.-1.3/max(uR,1.),d));}
@@ -48,6 +49,7 @@ export const PAL={
  rose:[[.62,.10,.42],[1,.42,.62],[1,.86,.74],[1,.62,.74],[.44,.08,.46],[.070,.014,.060],[.185,.040,.140]],
  gold:[[.56,.16,.04],[.98,.48,.08],[1,.90,.46],[1,.66,.20],[.42,.07,.10],[.060,.020,.018],[.165,.062,.036]],
  violet:[[.18,.10,.86],[.64,.26,1],[1,.66,.96],[.58,.54,1],[.28,.06,.60],[.030,.016,.095],[.090,.045,.260]],
+ ivory:[[1,.80,.42],[1,.97,.90],[1,1,.98],[.96,.74,.34],[.86,.60,.22],[.040,.050,.130],[.085,.105,.290]],
  pearl:[[.42,.54,1],[1,.76,.88],[1,.96,.84],[.78,.94,1],[.68,.60,1],[.050,.060,.130],[.130,.150,.300]]};
 const mix=(a,b,k)=>a.map((c,i)=>c.map((x,j)=>x+(b[i][j]-x)*k));
 export const palette=(n,v)=>n==='shift'?(v<.5?mix(PAL.ocean,PAL.violet,v*2):mix(PAL.violet,PAL.gold,v*2-1)):PAL[n];

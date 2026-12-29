@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Game of Life: Wealth Check</title>
+<title>Game of Life: Real Net Worth</title>
 <meta name="claude:search" content="A phone website for the Game of Life reflection room at GYF Pune. It opens with a silk circle and a 3D Game of Life logo, shows a VR player looking into six worlds, then asks 20 self-reflection questions with a slider and a liquid drop. The result shows a six-point wealth chart, a score for each wealth, and a page inside each wealth with a brief, three tip cards and a video. Also called a wealth check, self-reflection quiz or spider chart quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="20 questions. Six wealths. See where you are truly rich.">
-<meta property="og:type" content="website"><meta property="og:title" content="Game of Life: Wealth Check"><meta property="og:description" content="20 questions. Six wealths. See where you are truly rich."><meta property="og:image" content="https://kevinkix.github.io/wealth-check/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://kevinkix.github.io/wealth-check/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><meta name="apple-mobile-web-app-title" content="Wealth Check">
+<meta name="description" content="A self-test across six wealths. See where you are truly rich.">
+<meta property="og:type" content="website"><meta property="og:title" content="Game of Life: Real Net Worth"><meta property="og:description" content="A self-test across six wealths. See where you are truly rich."><meta property="og:image" content="https://kevinkix.github.io/wealth-check/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://kevinkix.github.io/wealth-check/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><meta name="apple-mobile-web-app-title" content="Real Net Worth">
 <meta name="theme-color" content="#080a1f">
 <style>
 html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
@@ -15,8 +15,8 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 #load p{position:absolute;margin:0;text-align:center}#lp{font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}#lt{top:calc(50% + min(38vw,22vh));left:0;right:0}
 </style>
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=2612291210">
-<link rel="modulepreload" href="app.js?v=2612291210"><link rel="modulepreload" href="content.js?v=2612291210"><link rel="modulepreload" href="save.js?v=2612291210"><link rel="modulepreload" href="orb.js?v=2612291210"><link rel="modulepreload" href="stage.js?v=2612291210"><link rel="modulepreload" href="lib/three.min.js"></head>
+<link rel="stylesheet" href="app.css?v=2612291225">
+<link rel="modulepreload" href="app.js?v=2612291225"><link rel="modulepreload" href="content.js?v=2612291225"><link rel="modulepreload" href="save.js?v=2612291225"><link rel="modulepreload" href="orb.js?v=2612291225"><link rel="modulepreload" href="stage.js?v=2612291225"><link rel="modulepreload" href="lib/three.min.js"></head>
 <body>
 <div id="load" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><g id="lg"></g></svg><p id="lp">0</p><p id="lt">Getting your six worlds ready</p></div>
 <main id="app">
@@ -34,7 +34,7 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
   <div id="worlds"></div><div class="ring" id="ring"></div><div class="shade"></div><div id="fly"></div>
   <div class="player" id="player"><img data-src="player2.webp" alt="A player in a VR headset, seen from behind, looking into the world in front of him"><div class="rim"></div></div>
   <div class="foot"></div><div class="tl" id="lb1" role="img" aria-label="Game of Life"></div>
-  <div class="acts"><button class="tc2 lead2" data-go="details"><svg class="em" viewBox="0 0 48 48" aria-hidden="true"><path d="M24.0 3.0L42.2 13.5L42.2 34.5L24.0 45.0L5.8 34.5L5.8 13.5Z" fill="none" stroke="#15296a" stroke-opacity=".28" stroke-width="1.4"/><path d="M24 24L24.0 7.0L33.5 18.5Z" fill="#8d7bff"/><path d="M24 24L33.5 18.5L40.5 33.5Z" fill="#2fbf87"/><path d="M24 24L40.5 33.5L24.0 38.0Z" fill="#f4736d"/><path d="M24 24L24.0 38.0L13.6 30.0Z" fill="#f0a21a"/><path d="M24 24L13.6 30.0L8.4 15.0Z" fill="#3aa9ee"/><path d="M24 24L8.4 15.0L24.0 7.0Z" fill="#ee86c6"/></svg><span><b>Take the Wealth Check</b><small>20 questions, about 4 minutes</small></span><i class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.6 3.6 13 8l-4.4 4.4"/></svg></i></button>
+  <div class="acts"><button class="tc2 lead2" data-go="details"><svg class="em" viewBox="0 0 48 48" aria-hidden="true"><path d="M24.0 3.0L42.2 13.5L42.2 34.5L24.0 45.0L5.8 34.5L5.8 13.5Z" fill="none" stroke="#15296a" stroke-opacity=".28" stroke-width="1.4"/><path d="M24 24L24.0 7.0L33.5 18.5Z" fill="#8d7bff"/><path d="M24 24L33.5 18.5L40.5 33.5Z" fill="#2fbf87"/><path d="M24 24L40.5 33.5L24.0 38.0Z" fill="#f4736d"/><path d="M24 24L24.0 38.0L13.6 30.0Z" fill="#f0a21a"/><path d="M24 24L13.6 30.0L8.4 15.0Z" fill="#3aa9ee"/><path d="M24 24L8.4 15.0L24.0 7.0Z" fill="#ee86c6"/></svg><span><b>Find your real net worth</b><small>A self-test across six wealths</small></span><i class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.6 3.6 13 8l-4.4 4.4"/></svg></i></button>
    <button class="tc2" data-go="join"><svg class="em ppl" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="6.4"/><path d="M12.6 37.5c0-7.4 5-12 11.4-12s11.4 4.6 11.4 12"/><circle cx="9.6" cy="20.5" r="4.4"/><path d="M2.6 35.5c0-4.6 2.6-7.8 6.6-8.2"/><circle cx="38.4" cy="20.5" r="4.4"/><path d="M45.4 35.5c0-4.6-2.6-7.8-6.6-8.2"/></svg><span><b>Join the GYF Community</b><small>Wisdom, seva and sports, together</small></span><i class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.6 3.6 13 8l-4.4 4.4"/></svg></i></button></div>
 </section>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -78,9 +78,9 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 <section data-s="done" aria-label="Done"><div class="pad col"><div class="slot grow arena" data-m="arena"></div><h1 class="r" id="dh">Welcome to the Alliance</h1><p class="lead r" id="de">See you in the group.</p><button class="btn pri r" id="dk"><b>Know more about the wealths</b></button><button class="btn sec r" data-go="title">Back to start</button></div></section>
 
 <section data-s="six" aria-label="Know more about each wealth"><div class="pad col">
-  <div class="top"><button class="back" id="sb">Close</button></div><h1 class="r">Your six wealths</h1><p class="lead r" id="sl6"></p><div id="six"></div><button class="btn pri" id="sq" data-go="details"><b>Take the Wealth Check</b></button></div></section>
+  <div class="top"><button class="back" id="sb">Close</button></div><h1 class="r">Your six wealths</h1><p class="lead r" id="sl6"></p><div id="six"></div><button class="btn pri" id="sq" data-go="details"><b>Find your real net worth</b></button></div></section>
 
 <p id="tm" hidden></p>
 <button id="rv" aria-haspopup="dialog">Options</button>
 <div id="sheet" hidden role="dialog" aria-label="Options for review"><p>For your review only. This will not be on the final site.</p><div id="opts"></div></div>
-</main><script type="module" src="app.js?v=2612291210"></script></body></html>
+</main><script type="module" src="app.js?v=2612291225"></script></body></html>
