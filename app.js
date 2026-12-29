@@ -1,6 +1,6 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290953';
-import {save,leaving,SAVING} from './save.js?v=2612290953';
-import {makeOrb,PAL,palette} from './orb.js?v=2612290953';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612290957';
+import {save,leaving,SAVING} from './save.js?v=2612290957';
+import {makeOrb,PAL,palette} from './orb.js?v=2612290957';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -18,17 +18,22 @@ let orb=null,ink=null,INKS=null,stage=null,demo=null,drag=null,dims={w:390,h:760
 /* ---------- Loading: everything is ready before the opening starts ---------- */
 const COL=['#F6AF21','#EF5553','#FFB1E4','#2a7bff','#31C087','#6a5cff'],C=TAU*84,seg=C/6;
 $('#lg').innerHTML=COL.map((c,i)=>`<circle class="bk" cx="100" cy="100" r="84" stroke-dasharray="${seg-17} ${C}" transform="rotate(${i*60-85} 100 100)"/><circle class="lb" cx="100" cy="100" r="84" stroke="${c}" stroke-dasharray="0 ${C}" opacity="0" transform="rotate(${i*60-85} 100 100)"/>`).join('');
-let shown=0,goal=0,loadOn=true;(function bar(){shown+=(goal-shown)*.12;$('#lp').textContent=Math.round(shown*100);$$('.lb').forEach((e,i)=>{const p=Math.min(1,Math.max(0,shown*6-i));e.setAttribute('stroke-dasharray',`${p*(seg-17)} ${C}`);e.setAttribute('opacity',p>.01?1:0)});if(loadOn)requestAnimationFrame(bar)})();
+let shown=0,goal=0,loadOn=true;(function bar(){shown+=(goal-shown)*(goal===1?.2:.12);$('#lp').textContent=Math.round(shown*100);$$('.lb').forEach((e,i)=>{const p=Math.min(1,Math.max(0,shown*6-i));e.setAttribute('stroke-dasharray',`${p*(seg-17)} ${C}`);e.setAttribute('opacity',p>.01?1:0)});if(loadOn)requestAnimationFrame(bar)})();
 // If a phone still holds an older copy of the page, load the new one while the loading ring is showing. It tries only once.
 async function fresh(){const mine=new URL(import.meta.url).searchParams.get('v');if(!mine)return;try{const t=await(await fetch('./index.html?c='+Date.now(),{cache:'no-store'})).text(),now=t.match(/app\.js\?v=(\d+)/)?.[1];if(now&&now!==mine&&sessionStorage.getItem('wc-v')!==now){sessionStorage.setItem('wc-v',now);const u=new URL(location.href);u.searchParams.set('v',now);location.replace(u);await new Promise(()=>{})}}catch{}}
-async function load(){await Promise.race([fresh(),wait(2500)]);const pics=['gyfpune.svg','srmd.svg','him.webp','player2.webp','rim2.webp',...W.flatMap(w=>[`w-${w.k}.webp`,`r-${w.k}.webp`])],jobs=[];
- const all=pics.length+4;let n=0;const tick=()=>goal=++n/all,cap=(p,ms)=>Promise.race([p,wait(ms)]).catch(()=>{}).then(tick);
- for(const p of pics)jobs.push(cap((async()=>{const i=new Image;i.src='img/'+p;await i.decode()})(),25000));
- $$('.w img,.rel,.scene img,.player img').forEach(i=>i.decode?.().catch(()=>{}));
+// Pictures come in the order in which people see them. The opening waits only for its own three, and the rest arrive while it plays.
+const got={},pic=p=>got[p]??=(async()=>{const i=new Image;i.src='img/'+p;await i.decode();await Promise.all($$(`[data-src="${p}"]`).map(e=>{e.src=i.src;return e.decode?.().catch(()=>{})}))})().catch(()=>{delete got[p];throw 0});
+const here={},want1=p=>pic(p).catch(()=>wait(1500).then(()=>pic(p))).catch(()=>{}).then(()=>{here[p]=true});
+let titleReady=null;
+function rest(){const w=WORLD.flatMap(([k])=>[`w-${k}.webp`,`r-${k}.webp`]),first=['player2.webp','rim2.webp',...w.splice(0,2)];titleReady=Promise.all(first.map(want1));titleReady.then(async()=>{const go=async()=>{while(w.length)await want1(w.shift())};await Promise.all([go(),go(),go()])})}
+async function load(){const pics=['gyfpune.svg','srmd.svg','him.webp'],jobs=[];
+ const all=pics.length+5;let n=0;const tick=()=>goal=++n/all,cap=(p,ms)=>Promise.race([p,wait(ms)]).catch(()=>{}).then(tick);
+ jobs.push(cap(fresh(),2500));for(const p of pics)jobs.push(cap(pic(p),25000));
+ $$('.scene img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290953');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
- await Promise.all(jobs);if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612290957');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ await Promise.all(jobs);rest();if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
 function size(){const r=app.getBoundingClientRect();dims={w:r.width,h:r.height,s:390/r.width,u:probe.getBoundingClientRect().width/100};orb?.size(r.width,r.height);ink?.size(r.width,r.height);stage?.size(r.width,r.height);aimStage()}
@@ -47,7 +52,7 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='pearl'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290953');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612290957');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -114,18 +119,19 @@ const leave=c=>c.animate(calm?[{opacity:1},{opacity:0}]:OUT[cls(c)]||[{opacity:1
 const bk=$('.bk'),fr=$('.fr');
 function depth(now){if(st.i!==2||calm)return;const N=stage?.N,x=Math.sin(now*.00052)*.75+(N?.tx||0)*1.6,y=Math.cos(now*.00041)*.6+(N?.ty||0)*1.2,u=dims.u;bk.style.transform=`translate(${-x*7*u}px,${-y*5*u}px)`;fr.style.transform=`translate(${x*5*u}px,${y*2.2*u}px) scale(1.02)`}
 $('#tapall').onclick=async()=>{if(busy)return;busy=true;if(st.i<2){st.i++;scene(st.i);if(stage){stage.N.speed=9;stage.N.open=.16}await wait(620);busy=false}
- else{parts(2).forEach(leave);if(stage){stage.S.open=3.2;stage.N.speed=10}await wait(520);go('title');busy=false}};
+ else{if(titleReady){app.dataset.wait=1;await Promise.race([titleReady,wait(12000)]);delete app.dataset.wait}parts(2).forEach(leave);if(stage){stage.S.open=3.2;stage.N.speed=10}await wait(520);go('title');busy=false}};
 
 /* ---------- Title: one world, one relic, always together ---------- */
 const WORLD=[['health','#b06bff'],['family','#ffd08a'],['adventure','#7cc4ff'],['career','#ff6a2b'],['impact','#35d6ff'],['internal','#4dffb0']],box=$('#worlds'),fly=$('#fly'),pl=$('#player');
-WORLD.forEach(([k])=>{const d=document.createElement('div');d.className='w';d.innerHTML=`<img src="img/w-${k}.webp" alt="">`;box.append(d);fly.insertAdjacentHTML('beforeend',`<img class="rel" src="img/r-${k}.webp" alt="">`)});
+WORLD.forEach(([k])=>{const d=document.createElement('div');d.className='w';d.innerHTML=`<img data-src="w-${k}.webp" alt="">`;box.append(d);fly.insertAdjacentHTML('beforeend',`<img class="rel" data-src="r-${k}.webp" alt="">`)});
 const DIR=[[-.46,-.36],[.48,-.34],[-.52,-.16],[.52,-.18],[-.40,-.42],[.42,-.42]];
 // The relic starts far away as its world opens, and has passed the viewer before the next world opens. True perspective: size and distance follow 1/z.
 function zoom(i,dur){const e=fly.children[i],[dx,dy]=DIR[i],n=26,K=[];for(let j=0;j<=n;j++){const p=j/n,z=lerp(6.5,.60,Math.pow(p,.70)),s=.92/z;
   K.push({transform:`translate(${dx*dims.w*.80/z}px,${dy*dims.h*.42/z}px) scale(${s}) rotate(${lerp(dx>0?-16:16,0,p)}deg)`,opacity:Math.min(1,p*8)*Math.min(1,(1-p)*7),offset:p})}
  [...fly.children].forEach(c=>c.getAnimations().forEach(a=>a.cancel()));e.animate(K,{duration:dur,easing:'linear'})}
 let wi=-1,wz=0,tm=0,laps=0;
-function world(){wi=(wi+1)%6;if(wi===0)laps++;const fast=laps<=1,len=calm?4200:fast?850:1600,d=box.children[wi],sec=$('[data-s=title]');d.style.zIndex=++wz;sec.style.setProperty('--wc',WORLD[wi][1]);
+function world(){const nk=WORLD[(wi+1)%6][0];if(!here[`w-${nk}.webp`]||!here[`r-${nk}.webp`]){tm=setTimeout(world,90);return}
+ wi=(wi+1)%6;if(wi===0)laps++;const fast=laps<=1,len=calm?4200:fast?850:1600,d=box.children[wi],sec=$('[data-s=title]');d.style.zIndex=++wz;sec.style.setProperty('--wc',WORLD[wi][1]);
  d.getAnimations({subtree:true}).forEach(a=>a.cancel());
  if(calm)d.animate([{opacity:0,clipPath:'none'},{opacity:1,clipPath:'none'}],{duration:900,fill:'both'});
  else{const o=fast?430:640;d.animate([{clipPath:'circle(0% at 50% 36%)'},{clipPath:'circle(110% at 50% 36%)'}],{duration:o,easing:'cubic-bezier(.55,0,.25,1)',fill:'both'});
@@ -140,7 +146,7 @@ function title(on){clearTimeout(tm);if(!on)return;const sec=$('[data-s=title]');
 
 /* ---------- Community: six relics around the drop ---------- */
 // Two copies of each relic: one in a layer behind the drop, one in front. The back layer is cut along the live outline of the drop.
-$$('.arena').forEach(e=>{const r=W.map(w=>`<img src="img/r-${w.k}.webp" alt="">`).join('');e.innerHTML=`<div>${r}</div><div>${r}</div>`});
+$$('.arena').forEach(e=>{const r=W.map(w=>`<img data-src="r-${w.k}.webp" alt="">`).join('');e.innerHTML=`<div>${r}</div><div>${r}</div>`});
 // When someone joins, the relics race round the drop and then settle
 let arB=0,arP=0,arT=0;
 function spinArena(now){const ad=Math.min(.05,(now-arT)/1000);arT=now;arB*=Math.exp(-ad*.95);arP+=ad*(.26+arB*6.5);const e=$('section.on .arena');if(!e)return;const b=e.getBoundingClientRect(),A=app.getBoundingClientRect(),u=dims.u,R=Math.min(b.width*.43,158*u),ry=Math.min(b.height*.29,82*u),[B,F]=e.children,L=live();
@@ -296,6 +302,6 @@ if(WHATSAPP)$('#wa').href=WHATSAPP;$('#dl').textContent=TRIAL?'This is a test ve
 new ResizeObserver(size).observe(app);
 const hot=window.claude?.hot,F=['nm','em','ph','ag'];hot?.snapshot?.(()=>({v:7,s:st.s,q:st.q,a:st.a,o:st.o,t:st.taught,f:Object.fromEntries(F.map(i=>[i,$('#'+i).value])),c:$('#ok').checked}));
 async function start(d){d=d||{};if(d.o&&d.v===7)Object.assign(st.o,d.o);if(d.f)for(const i in d.f)if($('#'+i))$('#'+i).value=d.f[i];if(d.c!=null)$('#ok').checked=d.c;if(d.a?.length===Q.length){st.a=d.a;st.q=d.q|0;st.taught=!!d.t}app.dataset.at='intro';app.dataset.look='glass';
- await load();if(st.o.look!=='glass')await look(st.o.look);const h=location.hash.slice(1),to=d.s||(['title','details','q','result','join','done','six'].includes(h)?h:'intro');$('#load').classList.add('off');loadOn=false;$('#lp').hidden=$('#lt').hidden=true;await wait(calm?0:350);go(to);last=performance.now();requestAnimationFrame(frame);window.__ready=1}
+ await load();if(st.o.look!=='glass')await look(st.o.look);const h=location.hash.slice(1),to=d.s||(['title','details','q','result','join','done','six'].includes(h)?h:'intro');$('#load').classList.add('off');loadOn=false;$('#lp').hidden=$('#lt').hidden=true;await wait(calm?0:350);if(to==='title')await Promise.race([titleReady,wait(12000)]);go(to);last=performance.now();requestAnimationFrame(frame);window.__ready=1}
 hot?.ready?hot.ready(start):start(hot?.data);
 window.__wc={look,go,st,more,page,showR,sample,get stage(){return stage},get orb(){return orb},menu:k=>{st.o.open=k},hold:x=>{HOLD=x}};
