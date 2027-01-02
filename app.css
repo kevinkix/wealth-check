@@ -212,3 +212,6 @@ form{margin-top:calc(var(--u)*16)}.f{display:flex;flex-direction:column;flex:1;m
 .tc2 b{font-size:min(calc(var(--u)*19),4.6cqw)}.tc2 small{opacity:.84}
 /* The touch area also covers the answer words above the line */
 .sl input{top:calc(var(--u)*-34);height:auto;bottom:calc(var(--u)*-8);height:calc(100% + var(--u)*42)}
+/* Smallest phones: the chart gives a little room, so the line under it is always seen in full */
+.rp .lead{font-size:min(max(15px,calc(var(--u)*16)),4.15cqw);white-space:nowrap}
+@media(max-height:600px){.chart{--u:.69px}.say{line-height:1.28;font-size:15.5px}}
