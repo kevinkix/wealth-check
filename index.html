@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Game of Life: Real Net Worth</title>
-<meta name="claude:search" content="A phone website for the Game of Life reflection room at GYF Pune. It opens with a silk circle and a 3D Game of Life logo, shows a VR player looking into six worlds, then asks 18 self-reflection questions with a slider and a liquid drop. The result shows a six-point wealth chart, a score for each wealth, and a page inside each wealth with a brief, three tip cards and a video. Also called a wealth check, self-reflection quiz or spider chart quiz.">
+<meta name="claude:search" content="A phone website for the Game of Life reflection room at GYF Pune. It opens with a press-and-hold button that grows into a circle of light, then a 3D Game of Life logo, and shows a VR player looking into six worlds, then asks 18 self-reflection questions with a slider and a liquid drop. The result shows a six-point wealth chart, a score for each wealth, and a page inside each wealth with a brief, three tip cards and a video. Also called a wealth check, self-reflection quiz or spider chart quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="A self-test across six wealths. See where you are truly rich.">
 <meta property="og:type" content="website"><meta property="og:title" content="Game of Life: Real Net Worth"><meta property="og:description" content="A self-test across six wealths. See where you are truly rich."><meta property="og:image" content="https://kevinkix.github.io/wealth-check/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://kevinkix.github.io/wealth-check/"><meta name="twitter:card" content="summary_large_image">
@@ -13,21 +13,30 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 #load.off{opacity:0;pointer-events:none}#load svg{width:min(62vw,34vh);overflow:visible;transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .6s}#load.off svg{transform:scale(2.6) rotate(50deg);opacity:0}
 #load circle{fill:none;stroke-width:7;stroke-linecap:round}#load .bk{stroke:rgba(244,242,233,.12)}#load g{transform-origin:100px 100px;animation:lr 9s linear infinite}@keyframes lr{to{transform:rotate(1turn)}}
 #load p{position:absolute;margin:0;text-align:center}#lp{font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}#lt{top:calc(50% + min(38vw,22vh));left:0;right:0}
+/* When everything is ready, the loading ring leaves, and the "Hold to start" button takes its place */
+#load svg{translate:0 -3vh}#lp{translate:0 -3vh}#lt{margin-top:-3vh!important}#load{--h:0;--d:min(39vw,21.5vh)}
+#load.ready svg{transform:scale(.72);opacity:0;transition:transform .4s cubic-bezier(.5,0,.8,.4),opacity .3s}#load.ready #lp,#load.ready #lt{opacity:0;transition:opacity .2s}
+#go0{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;color:#F4F2E9;font:600 19px/1.15 Outfit,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer}
+#go0 i{position:absolute;left:50%;top:calc(50% - 3vh);width:calc(var(--d)*1.9);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(128,118,255,.55),rgba(120,110,255,.12) 52%,transparent 70%);opacity:calc(.4 + var(--h)*.6);scale:calc(1 + var(--h)*.18);pointer-events:none}
+/* The button: a raised disc that sinks while it is held */
+#go0 b{position:absolute;left:50%;top:calc(50% - 3vh);width:var(--d);height:var(--d);translate:-50% -50%;display:grid;place-items:center;border-radius:50%;font-weight:600;font-size:calc(var(--d)*.128);background:linear-gradient(#304fbd,#1b3184);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.34),inset 0 0 0 1px rgba(160,178,255,.16),0 9px 0 #101d55,0 20px 34px rgba(3,4,20,.6);transition:transform .22s cubic-bezier(.2,1.7,.4,1),box-shadow .22s,filter .22s;animation:g0 .55s .22s cubic-bezier(.2,1.5,.4,1) both}
+#load.dn #go0 b{transform:translateY(8px) scale(.965);box-shadow:inset 0 3px 10px rgba(4,8,44,.6),inset 0 -2px 6px rgba(150,165,255,.25),0 1px 0 #101d55,0 5px 14px rgba(3,4,20,.6);filter:brightness(calc(1 + var(--h)*.35));transition:transform .1s ease-out,box-shadow .1s}
+@keyframes g0{from{opacity:0;transform:scale(.6)}}
+#load.press{pointer-events:none}#load.press #go0 b{animation:g3 .42s ease-in both}#load.press i{animation:g2 .9s ease-out both}
+@keyframes g3{0%{transform:translateY(8px) scale(.965);opacity:1;filter:brightness(1.35)}100%{transform:scale(1.28);opacity:0;filter:brightness(2.4) blur(8px)}}
+@keyframes g2{0%{opacity:1;transform:scale(.5);background:radial-gradient(circle,#fff,rgba(255,240,214,.75) 22%,rgba(150,140,255,.25) 55%,transparent 72%)}100%{opacity:0;transform:scale(1.9);background:radial-gradient(circle,#fff,rgba(255,240,214,.75) 22%,rgba(150,140,255,.25) 55%,transparent 72%)}}
 </style>
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=2701021341">
-<link rel="modulepreload" href="app.js?v=2701021341"><link rel="modulepreload" href="content.js?v=2701021341"><link rel="modulepreload" href="save.js?v=2701021341"><link rel="modulepreload" href="orb.js?v=2701021341"><link rel="modulepreload" href="stage.js?v=2701021341"><link rel="modulepreload" href="lib/three.min.js"></head>
+<link rel="stylesheet" href="app.css?v=2701021411">
+<link rel="modulepreload" href="app.js?v=2701021411"><link rel="modulepreload" href="content.js?v=2701021411"><link rel="modulepreload" href="save.js?v=2701021411"><link rel="modulepreload" href="orb.js?v=2701021411"><link rel="modulepreload" href="stage.js?v=2701021411"><link rel="modulepreload" href="lib/three.min.js"></head>
 <body>
-<div id="load" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><g id="lg"></g></svg><p id="lp">0</p><p id="lt">Getting your six worlds ready</p></div>
+<div id="load" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><g id="lg"></g></svg><p id="lp">0</p><p id="lt">Getting your six worlds ready</p><button id="go0" hidden><i></i><b>Hold to start</b></button></div>
 <main id="app">
 <canvas id="gl" aria-hidden="true"></canvas><canvas id="gl2" aria-hidden="true"></canvas>
 
 <section data-s="intro" aria-label="Opening">
-  <button class="tapall" id="tapall" aria-label="Tap to continue"></button>
-  <div class="scene" data-i="0"><img class="flame" src="img/srmd.svg" alt="Shrimad Rajchandra Mission Dharampur"><p class="srmd">SRMD</p><img class="gyf" src="img/gyfpune.svg" alt="GYF Global Youth Festival, Pune Edition"></div>
-  <div class="scene" data-i="1"><p class="pres">presents</p><div class="golbig" id="lb0" role="img" aria-label="Game of Life"></div></div>
-  <div class="scene full" data-i="2"><div class="lay bk"><p class="based">Based on the wisdom talk</p><p class="sat">“Live a Wealthy World-Class Life”</p><p class="by">by</p><p class="gd"><span>Pujya</span><span>Gurudevshri</span></p></div><div class="lay fr"><img class="him" src="img/him.webp" alt="Pujya Gurudevshri giving a wisdom talk"></div></div>
-  <p class="hint" id="hint"><i></i>Tap</p>
+  <div class="scene" data-i="0"><img class="flame" src="img/srmd.svg" alt="Shrimad Rajchandra Mission Dharampur"><p class="srmd">SRMD</p><img class="gyf" src="img/gyfpune.svg" alt="GYF Global Youth Festival, Pune Edition"><p class="pres">presents</p></div>
+  <div class="scene full" data-i="1"><div class="lay bk"><p class="based">Based on the wisdom talk</p><p class="sat">“Live a Wealthy World-Class Life”</p><p class="by">by</p><p class="gd"><span>Pujya</span><span>Gurudevshri</span></p></div><div class="lay fr"><img class="him" src="img/him.webp" alt="Pujya Gurudevshri giving a wisdom talk"></div></div>
 </section>
 
 <section data-s="title" data-t="b" aria-label="Game of Life">
@@ -86,4 +95,4 @@ html,body{margin:0;height:100%;background:#080a1f;overflow:hidden}
 <p id="tm" hidden></p>
 <button id="rv" aria-haspopup="dialog">Options</button>
 <div id="sheet" hidden role="dialog" aria-label="Options for review"><p>For your review only. This will not be on the final site.</p><div id="opts"></div></div>
-</main><script type="module" src="app.js?v=2701021341"></script></body></html>
+</main><script type="module" src="app.js?v=2701021411"></script></body></html>

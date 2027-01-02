@@ -109,7 +109,7 @@ export async function makeStage(cv,logoUrl){
   size(w,h){W=390;H=h*390/w;q=q||Math.min(devicePixelRatio||1,3);r.setPixelRatio(q);r.setSize(w,h,false);cam.aspect=w/h;cam.fov=2*Math.atan(H/2/D)*180/Math.PI;cam.position.set(0,0,D);cam.updateProjectionMatrix()},
   lower(){if(q>1.9){q*=.85;r.setPixelRatio(q)}},
   frame(dt){t+=dt*(.75+.5*N.speed);const k=1-Math.exp(-dt*3.4),ks=1-Math.exp(-dt*1.7);
-   for(const n of['cx','cy','a','w'])N[n]+=(S[n]-N[n])*k;N.open+=(S.open-N.open)*(1-Math.exp(-dt*3));N.speed+=(S.speed-N.speed)*ks;N.spin+=dt*.16*N.speed;N.draw=Math.min(S.drawTo,N.draw+dt*.62);
+   for(const n of['cx','cy','a','w'])N[n]+=(S[n]-N[n])*k;N.open+=(S.open-N.open)*(1-Math.exp(-dt*3));N.speed+=(S.speed-N.speed)*ks;N.spin+=dt*.16*N.speed;N.draw=Math.min(S.drawTo,N.draw+dt*(S.dr||.62));
    for(const n of['lx','ly','lw'])N[n]=S[n];N.tx+=(S.tx-N.tx)*k;N.ty+=(S.ty-N.ty)*k;
    sh.uT.value=t;sh.uA.value=N.a;sh.uSpin.value=N.spin;sh.uW.value=N.w;sh.uC.value.set(N.cx-W/2,H/2-N.cy);
    rib.forEach((m,i)=>{m.visible=shades[i].visible=S.ribbons&&S.kind==='silk';const x=Math.min(1,Math.max(0,(N.draw-i*.07)/.65));m.material.uniforms.uDraw.value=1.12*(1-Math.pow(1-x,2.2))});

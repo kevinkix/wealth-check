@@ -1,6 +1,6 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2701021341';
-import {save,leaving,SAVING} from './save.js?v=2701021341';
-import {makeOrb,PAL,palette} from './orb.js?v=2701021341';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2701021411';
+import {save,leaving,SAVING} from './save.js?v=2701021411';
+import {makeOrb,PAL,palette} from './orb.js?v=2701021411';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -18,7 +18,7 @@ let orb=null,ink=null,INKS=null,stage=null,demo=null,drag=null,lv=null,dims={w:3
 /* ---------- Loading: everything is ready before the opening starts ---------- */
 const COL=['#F6AF21','#EF5553','#FFB1E4','#2a7bff','#31C087','#6a5cff'],C=TAU*84,seg=C/6;
 $('#lg').innerHTML=COL.map((c,i)=>`<circle class="bk" cx="100" cy="100" r="84" stroke-dasharray="${seg-17} ${C}" transform="rotate(${i*60-85} 100 100)"/><circle class="lb" cx="100" cy="100" r="84" stroke="${c}" stroke-dasharray="0 ${C}" opacity="0" transform="rotate(${i*60-85} 100 100)"/>`).join('');
-let shown=0,goal=0,loadOn=true;(function bar(){shown+=(goal-shown)*(goal===1?.2:.12);$('#lp').textContent=Math.round(shown*100);$$('.lb').forEach((e,i)=>{const p=Math.min(1,Math.max(0,shown*6-i));e.setAttribute('stroke-dasharray',`${p*(seg-17)} ${C}`);e.setAttribute('opacity',p>.01?1:0)});if(loadOn)requestAnimationFrame(bar)})();
+let shown=0,goal=0,loadOn=true;(function bar(){if(!loadOn)return;shown+=(goal-shown)*(goal===1?.2:.12);$('#lp').textContent=Math.round(shown*100);$$('.lb').forEach((e,i)=>{const p=Math.min(1,Math.max(0,shown*6-i));e.setAttribute('stroke-dasharray',`${p*(seg-17)} ${C}`);e.setAttribute('opacity',p>.01?1:0)});if(loadOn)requestAnimationFrame(bar)})();
 // If a phone still holds an older copy of the page, load the new one while the loading ring is showing. It tries only once.
 async function fresh(){const mine=new URL(import.meta.url).searchParams.get('v');if(!mine)return;try{const t=await(await fetch('./index.html?c='+Date.now(),{cache:'no-store'})).text(),now=t.match(/app\.js\?v=(\d+)/)?.[1];if(now&&now!==mine&&sessionStorage.getItem('wc-v')!==now){sessionStorage.setItem('wc-v',now);const u=new URL(location.href);u.searchParams.set('v',now);location.replace(u);await new Promise(()=>{})}}catch{}}
 // Pictures come in the order in which people see them. The opening waits only for its own three, and the rest arrive while it plays.
@@ -32,7 +32,7 @@ async function load(){const pics=['gyfpune.svg','srmd.svg','him.webp'],jobs=[];
  $$('.scene img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2701021341');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2701021411');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);rest();if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -40,7 +40,7 @@ function size(){const r=app.getBoundingClientRect();dims={w:r.width,h:r.height,s
 const probe=app.appendChild(Object.assign(document.createElement('i'),{style:'position:absolute;visibility:hidden;width:calc(var(--u)*100);height:0'}));
 function rect(el){const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),s=dims.s;return{x:(b.left-a.left+b.width/2)*s,y:(b.top-a.top+b.height/2)*s,w:b.width*s,h:b.height*s}}
 function aimStage(){if(!stage)return;const S=stage.S,H=dims.h*dims.s,k=dims.u*dims.s;
- if(st.s==='intro'){S.cx=195;const f=$('.him'),y0=f.offsetTop*dims.s,top=$('.based').offsetTop*dims.s;S.kind=st.o.open;S.cy=st.i===2?y0+f.offsetWidth*dims.s*.22:H*.47;S.a=st.i===2?S.cy-top+{silk:34,threads:50,glass:26}[S.kind]*k:{silk:134,threads:148,glass:134}[S.kind]*k;S.w=st.i===2?1.25:1;const b=rect($('#lb0'));S.lx=b.x;S.ly=b.y;S.lw=b.w}
+ if(st.s==='intro'){S.cx=195;const f=$('.him'),y0=f.offsetTop*dims.s,top=$('.based').offsetTop*dims.s;S.kind=st.o.open;S.cy=st.i===1?y0+f.offsetWidth*dims.s*.22:H*.47;S.a=st.i===1?S.cy-top+{silk:34,threads:50,glass:26}[S.kind]*k:{silk:134,threads:148,glass:134}[S.kind]*k;S.w=st.i===1?1.25:1;}
  if(st.s==='title'){const b=rect($('#lb1'));S.lx=b.x;S.ly=b.y;S.lw=b.w}}
 // The two styles: glass drop and ink in water. Each one reacts to the answer in the same way.
 const live=()=>st.o.look==='ink'&&ink?ink:orb,kick=a=>live()?.kick(a);
@@ -52,7 +52,7 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='ivory'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2701021341');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2701021411');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -111,15 +111,33 @@ const IN={flame:[{opacity:0,transform:'scale(.7)',filter:'blur(14px) '+G0},{opac
 const OUT={him:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(3%) scale(1.16)'}],gd:[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-30%) scale(1.05)'}]},LATE={him:0,based:90,sat:170,by:250,gd:300};
 const parts=j=>[...scenes[j].querySelectorAll('img,p,.golbig')],cls=c=>c.classList[0];
 function scene(i){scenes.forEach((s,j)=>parts(j).forEach((c,n)=>{c.getAnimations().forEach(a=>a.cancel());const P=c.tagName==='P',k=cls(c);
-  if(j===i)c.animate(calm?[{opacity:0},{opacity:1}]:IN[k]||[{opacity:0,transform:P?'translateY(24px)':'scale(.86)',filter:'blur(12px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:i===2?(P?760:1000):1200,delay:i===2?(LATE[k]??0)+40:(i?320:900)+n*210,easing:ease,fill:'both'});
+  if(j===i)c.animate(calm?[{opacity:0},{opacity:1}]:IN[k]||[{opacity:0,transform:P?'translateY(24px)':'scale(.86)',filter:'blur(12px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:i===1?(P?760:1000):1200,delay:i===1?(LATE[k]??0)+(calm?0:330):(i?320:620)+n*190,easing:ease,fill:'both'});
   else if(j===i-1)leave(c)}));
- if(stage){stage.S.logo=i===1;if(i===1){stage.reveal(true)}aimStage()}}
+ aimStage()}
 const leave=c=>c.animate(calm?[{opacity:1},{opacity:0}]:OUT[cls(c)]||[{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'scale(1.2)',filter:'blur(12px)'}],{duration:430,easing:'ease-in',fill:'both'});
 // The layers drift apart slowly, and follow a finger, so the picture has real depth
 const bk=$('.bk'),fr=$('.fr');
-function depth(now){if(st.i!==2||calm)return;const N=stage?.N,x=Math.sin(now*.00052)*.75+(N?.tx||0)*1.6,y=Math.cos(now*.00041)*.6+(N?.ty||0)*1.2,u=dims.u;bk.style.transform=`translate(${-x*7*u}px,${-y*5*u}px)`;fr.style.transform=`translate(${x*5*u}px,${y*2.2*u}px) scale(1.02)`}
-$('#tapall').onclick=async()=>{if(busy)return;busy=true;if(st.i<2){st.i++;scene(st.i);if(stage){stage.N.speed=9;stage.N.open=.16}/* he stays long enough to be seen, even when someone taps twice */if(st.i===2&&!calm)$('#hint').animate([{opacity:0},{opacity:0,offset:.72},{opacity:1}],{duration:1500});await wait(st.i===2?1150:620);busy=false}
- else{if(titleReady){app.dataset.wait=1;await Promise.race([titleReady,wait(12000)]);delete app.dataset.wait}parts(2).forEach(leave);if(stage){stage.S.open=3.2;stage.N.speed=10}await wait(520);go('title');busy=false}};
+function depth(now){if(st.i!==1||calm)return;const N=stage?.N,x=Math.sin(now*.00052)*.75+(N?.tx||0)*1.6,y=Math.cos(now*.00041)*.6+(N?.ty||0)*1.2,u=dims.u;bk.style.transform=`translate(${-x*7*u}px,${-y*5*u}px)`;fr.style.transform=`translate(${x*5*u}px,${y*2.2*u}px) scale(1.02)`}
+// Press and hold to start: the button sinks in, and the circle of light forms around it. Let go early, and it runs back.
+// After that the two scenes and the title page follow each other by themselves.
+const LD=$('#load'),G0B=$('#go0'),STAY=[3000,4500],HOLDT=.95;let run=0,hp=0,down=false,hint0=0;
+function readyToStart(){const id=++run;st.i=-1;down=false;hp=0;LD.style.background='none';scenes.forEach((_,j)=>parts(j).forEach(c=>c.getAnimations().forEach(a=>a.cancel())));G0B.hidden=false;G0B.querySelector('b').textContent='Hold to start';LD.classList.remove('off','press','dn');LD.classList.add('ready');LD.setAttribute('role','presentation');
+ let t=performance.now();const r0=G0B.querySelector('b').offsetWidth/2*dims.s+20;
+ (function f(n){if(id!==run||st.s!=='intro')return;const dt=Math.min(.05,(n-t)/1000);t=n;hp=down?Math.min(1,hp+dt/HOLDT):Math.max(0,hp-dt*2.4);
+  LD.style.setProperty('--h',hp);LD.classList.toggle('dn',down);
+  if(stage){const S=stage.S,N=stage.N;S.ribbons=hp>0;S.drawTo=.10*Math.min(1,hp*8)+hp*.62;S.dr=3;S.a=N.a=r0+hp*8;S.speed=1+hp*5}
+  if(hp===1&&down)return begin0();requestAnimationFrame(f)})(t)}
+async function begin0(){const id=++run,on=()=>id===run&&st.s==='intro';down=false;LD.classList.remove('dn');LD.classList.add('press');
+ if(stage){const S=stage.S,N=stage.N;S.ribbons=true;S.drawTo=1;S.dr=3;S.speed=1;N.speed=11;N.open=0}
+ st.i=0;scene(0);setTimeout(()=>{LD.classList.add('off');G0B.hidden=true},950);
+ await wait(STAY[0]);if(!on())return;step(1);await wait(STAY[1]);if(titleReady)await Promise.race([titleReady,wait(12000)]);if(!on())return;
+ parts(1).forEach(leave);if(stage){stage.S.open=3.2;stage.N.speed=10}await wait(470);if(on())go('title')}
+function step(i){st.i=i;scene(i);if(stage){stage.N.speed=9;stage.N.open=.16}}
+G0B.addEventListener('pointerdown',e=>{if(e.button)return;down=true;hint0=performance.now();try{G0B.setPointerCapture(e.pointerId)}catch{}});
+for(const k of['pointerup','pointercancel','lostpointercapture'])G0B.addEventListener(k,()=>{if(down&&performance.now()-hint0<700){const b=G0B.querySelector('b');b.textContent='Keep holding';clearTimeout(G0B.t);G0B.t=setTimeout(()=>b.textContent='Hold to start',1500)}down=false});
+// No magnifier, no menu on a long press. A keyboard or a screen reader starts it with one press.
+G0B.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});G0B.addEventListener('contextmenu',e=>e.preventDefault());
+G0B.addEventListener('click',e=>{if(e.detail===0&&!LD.classList.contains('press')&&st.s==='intro')begin0()});
 
 /* ---------- Title: one world, one relic, always together ---------- */
 const WORLD=[['health','#b06bff'],['family','#ffd08a'],['adventure','#7cc4ff'],['career','#ff6a2b'],['impact','#35d6ff'],['internal','#4dffb0']],box=$('#worlds'),fly=$('#fly'),pl=$('#player');
@@ -138,11 +156,11 @@ function world(){const nk=WORLD[(wi+1)%6][0];if(!here[`w-${nk}.webp`]||!here[`r-
   d.firstChild.animate([{transform:'scale(1.32)',filter:'brightness(1.7)'},{transform:'scale(1.04)',filter:'brightness(1)',offset:.26,easing:'linear'},{transform:'scale(1.12)',filter:'brightness(1)'}],{duration:len*2.6,easing:ease,fill:'both'});
   $('#ring').animate([{transform:'scale(0)',opacity:.95},{transform:'scale(4.1)',opacity:0}],{duration:o*1.05,easing:'cubic-bezier(.55,0,.25,1)'});zoom(wi,len-40)}
  tm=setTimeout(world,len)}
-function title(on){clearTimeout(tm);if(!on)return;const sec=$('[data-s=title]');sec.dataset.t=st.o.title;app.dataset.tl=st.o.title;wi=-1;laps=0;[...box.children].forEach(d=>d.getAnimations({subtree:true}).forEach(a=>a.cancel()));world();
+function title(on,big){const late=big?600:0;clearTimeout(tm);if(!on)return;const sec=$('[data-s=title]');sec.dataset.t=st.o.title;app.dataset.tl=st.o.title;wi=-1;laps=0;[...box.children].forEach(d=>d.getAnimations({subtree:true}).forEach(a=>a.cancel()));if(late)tm=setTimeout(world,late);else world();
  pl.getAnimations().forEach(a=>a.cancel());
- if(!calm){pl.animate([{transform:'translateY(34%) scale(1.5)',filter:'brightness(0)'},{transform:'none',filter:'brightness(1)'}],{duration:1500,easing:ease,fill:'backwards'});
-  pl.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-.9%) scale(1.012)'}],{duration:2600,delay:1500,iterations:Infinity,direction:'alternate',easing:'ease-in-out',composite:'add'})}
- rise($$('.acts .tc2'),140,1300)}
+ if(!calm){pl.animate([{transform:'translateY(34%) scale(1.5)',filter:'brightness(0)'},{transform:'none',filter:'brightness(1)'}],{duration:1500,delay:late,easing:ease,fill:'backwards'});
+  pl.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-.9%) scale(1.012)'}],{duration:2600,delay:1500+late,iterations:Infinity,direction:'alternate',easing:'ease-in-out',composite:'add'})}
+ rise($$('.acts .tc2'),150,big?2700:1300);const ac=$('.acts');ac.style.pointerEvents=big?'none':'';clearTimeout(ac.t);if(big)ac.t=setTimeout(()=>ac.style.pointerEvents='',2850)}
 
 /* ---------- Community: six relics around the drop ---------- */
 // Two copies of each relic: one in a layer behind the drop, one in front. The back layer is cut along the live outline of the drop.
@@ -159,8 +177,8 @@ function spinArena(now){const ad=Math.min(.05,(now-arT)/1000);arT=now;arB*=Math.
 function go(s){const old=st.s;if(s==='join')st.from=old==='result'?'result':'title';st.s=s;app.dataset.at=s;clearTimeout(auto);stopTeach();$('#more').hidden=true;$('#sheet').hidden=true;if(s!=='q'&&!(fl&&s==='result'))unfin();else st.fin=st.fin&&s==='q';if(fl&&s!=='result'){fl=null;delete app.dataset.fl;$('#flw').textContent='';if(orb){orb.N.f=orb.N.s=orb.T.s=orb.N.l=orb.T.l=0}}cut(null);dim(null);
  $$('section').forEach(e=>e.classList.toggle('on',e.dataset.s===s));app.toggleAttribute('data-rv',TEST&&s!=='intro');
  const three=s==='intro'||s==='title';$('#stage').style.opacity=three?1:0;$('#gl').style.opacity=!three&&st.o.look==='glass'?1:0;$('#gl2').style.opacity=!three&&st.o.look==='ink'?1:0;if(stage&&!three)stage.S.logo=false;
- if(stage){const S=stage.S,N=stage.N;S.ribbons=s==='intro';if(s==='intro'){Object.assign(S,{open:0,drawTo:1,speed:1});Object.assign(N,{open:0,draw:0,speed:5})}if(s==='title'){S.logo=true;stage.reveal(false)}}
- title(s==='title');if(s==='intro'){st.i=0;scene(0)}aimStage();
+ if(stage){const S=stage.S,N=stage.N;S.ribbons=false;if(s==='intro'){Object.assign(S,{open:0,drawTo:0,speed:1,logo:false});Object.assign(N,{open:0,draw:0,speed:5})}if(s==='title'){S.logo=true;stage.reveal(old==='intro'&&!calm)}}
+ title(s==='title',old==='intro'&&!calm&&!!stage);if(s==='intro')readyToStart();else{LD.classList.remove('ready');LD.classList.add('off');$('#go0').hidden=true}aimStage();
  if(!three&&live()&&(old==='intro'||old==='title'))live().N.r=8;
  if(s==='q'){if(!st.t0||old==='details')st.t0=Date.now();showQ()}
  // Test timer: from the first question to the result
@@ -316,6 +334,6 @@ if(WHATSAPP)$('#wa').href=WHATSAPP;$('#dl').textContent=TRIAL?'This is a test ve
 new ResizeObserver(size).observe(app);
 const hot=window.claude?.hot,F=['nm','em','ph','ag'];hot?.snapshot?.(()=>({v:7,s:st.s,q:st.q,a:st.a,o:st.o,t:st.taught,f:Object.fromEntries(F.map(i=>[i,$('#'+i).value])),c:$('#ok').checked}));
 async function start(d){d=d||{};if(d.o&&d.v===7)Object.assign(st.o,d.o);if(d.f)for(const i in d.f)if($('#'+i))$('#'+i).value=d.f[i];if(d.c!=null)$('#ok').checked=d.c;if(d.a?.length===Q.length){st.a=d.a;st.q=d.q|0;st.taught=!!d.t}app.dataset.at='intro';app.dataset.look='glass';
- await load();if(st.o.look!=='glass')await look(st.o.look);const h=location.hash.slice(1),to=d.s||(['title','details','q','result','join','done','six'].includes(h)?h:'intro');$('#load').classList.add('off');loadOn=false;$('#lp').hidden=$('#lt').hidden=true;await wait(calm?0:350);if(to==='title')await Promise.race([titleReady,wait(12000)]);go(to);last=performance.now();requestAnimationFrame(frame);window.__ready=1}
+ await load();if(st.o.look!=='glass')await look(st.o.look);const h=location.hash.slice(1),to=d.s||(['title','details','q','result','join','done','six'].includes(h)?h:'intro');if(to!=='intro')$('#load').classList.add('off');loadOn=false;await wait(calm||to==='intro'?0:350);if(to==='title')await Promise.race([titleReady,wait(12000)]);go(to);last=performance.now();requestAnimationFrame(frame);window.__ready=1}
 hot?.ready?hot.ready(start):start(hot?.data);
 window.__wc={look,go,st,more,page,showR,sample,get stage(){return stage},get orb(){return orb},menu:k=>{st.o.open=k},hold:x=>{HOLD=x}};

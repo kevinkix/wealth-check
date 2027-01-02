@@ -1,7 +1,7 @@
 // Saves each person's test as one row in the database (Supabase, table wealth_check_responses).
 // The same small record goes out at the start, at the end and when they tap the WhatsApp button, and it always updates the same row.
 // The site can only send a row. It cannot read anything back.
-import {SAVE} from './content.js?v=2701021341';
+import {SAVE} from './content.js?v=2701021411';
 const live=location.hostname==='kevinkix.github.io'&&/^https:\/\//.test(SAVE);
 export const SAVING=live||!!window.__saveTo;
 const URL_=window.__saveTo||SAVE,SRC=/[?&]test/.test(location.search)?'Test':'People';
