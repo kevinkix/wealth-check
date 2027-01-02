@@ -1,6 +1,6 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2701021331';
-import {save,leaving,SAVING} from './save.js?v=2701021331';
-import {makeOrb,PAL,palette} from './orb.js?v=2701021331';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2701021341';
+import {save,leaving,SAVING} from './save.js?v=2701021341';
+import {makeOrb,PAL,palette} from './orb.js?v=2701021341';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -32,7 +32,7 @@ async function load(){const pics=['gyfpune.svg','srmd.svg','him.webp'],jobs=[];
  $$('.scene img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2701021331');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2701021341');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);rest();if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -52,7 +52,7 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='ivory'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2701021331');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2701021341');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -62,13 +62,13 @@ function behind(){const L=live();if(st.o.look!=='glass'||!L){cut(null);dim(fl?$(
  const el=st.s==='q'?$('#qt'):st.s==='details'?$('[data-s=details] h1'):null;if(!el){cut(null);return}const r=rect(el),R=L.N.r*1.16;cut(L.N.y-R<r.y+r.h/2+4&&L.N.y+R>r.y-r.h/2-4?el:null,L)}
 
 /* ---------- Water moment: a short breath between questions ---------- */
-let fl=null;const WAVE={5:'Analysing your choices',11:'Connecting your six wealths',[Q.length-1]:'Calculating your real net worth'},EXP=720,BACK=880;let HOLD=1500;
+let fl=null;const WAVE={5:'Good start, 12 more to go',11:'Almost there, 6 more to go',[Q.length-1]:'Calculating your real net worth'},EXP=720,BACK=880;let HOLD=1500;
 // Words appear softly on the water, letter by letter, and then stay still
 function floatWords(txt,dots,from){const w=$('#flw');w.textContent='';w.setAttribute('aria-label',txt);txt.split(' ').forEach((t,i)=>{if(i)w.append(' ');const o=document.createElement('span');o.setAttribute('aria-hidden','true');[...t].forEach(ch=>{const e=document.createElement('span');e.textContent=ch;o.append(e)});w.append(o)});
  if(dots)w.insertAdjacentHTML('beforeend',`<div class="sd" aria-hidden="true">${W.map((x,i)=>`<i style="--c:${x.c};animation-delay:${i*.13}s"></i>`).join('')}</div>`);const L=[...w.querySelectorAll('span span,.sd i')];
  L.forEach((e,i)=>{e.animate([{opacity:0,transform:'translateY(.35em)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:620,delay:from+i*20,easing:ease,fill:'both'});});return L}
 const sinkWords=()=>fl.L.forEach((e,i)=>e.animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateY(-.45em) scale(.88)',filter:'blur(8px)'}],{duration:240,delay:i*6,easing:'ease-in',fill:'both'}));
-function flood(txt,mid,last){if(calm||!live()){mid();return}clearTimeout(auto);letGo();const L=live();fl={t:performance.now(),r:L.N.r,x:L.N.x,y:L.N.y,mid,step:0,last};app.dataset.fl=1;if(last&&st.o.look==='glass')app.dataset.lt=1;kick(1);fl.L=floatWords(txt,true,EXP*.62)}
+function flood(txt,mid,last){if(calm||!live()){mid();return}clearTimeout(auto);letGo();const L=live();fl={t:performance.now(),r:L.N.r,x:L.N.x,y:L.N.y,mid,step:0,last};app.dataset.fl=1;if(last&&st.o.look==='glass')app.dataset.lt=1;kick(1);fl.L=floatWords(txt,!!last,EXP*.62)}
 function wave(now){const L=live(),H=dims.h*dims.s,far=1.36*Math.hypot(Math.max(fl.x,390-fl.x),Math.max(fl.y,H-fl.y)),t=now-fl.t,N=L.N,T=L.T;
  if(fl.step===0){const p=Math.min(1,t/EXP),e=p<.16?0:Math.pow((p-.16)/.84,1.55),dip=1-.09*Math.sin(Math.min(1,p/.16)*Math.PI);N.r=fl.r*dip*Math.pow(far/fl.r,e);N.f=Math.pow(p,2);N.x=fl.x;N.y=fl.y;N.j=Math.max(N.j,.5*p);if(p===1){fl.step=1;fl.t=now;if(!fl.last)fl.mid()}}
  else if(fl.step===1){N.r=far;N.f=1;N.j=.45;
@@ -191,9 +191,9 @@ $('#wa').onclick=()=>{keep(null,{wa:true});const n=$('#nm').value.trim().split('
 
 /* ---------- Questions ---------- */
 var auto=0;const sl=$('#sl'),rg=$('#rg'),nx=$('#nx'),AUTO=2400,LOCK=420;let teachId=0,held=false,turning=false;
-// The bar has one part for every six questions. A part is full when its last question is answered, and that is when the water comes.
+// The bar has one part for every six questions. It moves the moment Next is pressed, and a full part is followed by the water.
 const segs=$$('#prog u');let full=0;
-function bar4(){const n=Math.min(st.q+(st.a[st.q]==null?0:1),st.fin?Q.length:Q.length-1),per=Q.length/segs.length,now=Math.floor(n/per);segs.forEach((e,i)=>e.style.transform=`scaleX(${Math.min(1,Math.max(0,(n-i*per)/per))})`);$('#num').textContent=Math.round(n/Q.length*100)+'%';
+function bar4(go=0){const n=st.fin?Q.length:Math.min(st.q+go,Q.length-1),per=Q.length/segs.length,now=Math.floor(n/per);segs.forEach((e,i)=>e.style.transform=`scaleX(${Math.min(1,Math.max(0,(n-i*per)/per))})`);$('#num').textContent=Math.round(n/Q.length*100)+'%';if(go&&!calm)segs[Math.min(segs.length-1,Math.floor((n-.5)/per))].animate([{filter:'brightness(1.9)'},{filter:'none'}],{duration:620,easing:'ease-out'});
  if(now>full&&!calm&&n%per===0)segs[now-1].parentNode.animate([{transform:'none',filter:'none'},{transform:'scaleY(2.1)',filter:'brightness(1.5)',offset:.4},{transform:'none',filter:'none'}],{duration:700,delay:380,easing:'ease-out'});full=now}
 function paint(){bar4();const v=drag??st.a[st.q];sl.classList.toggle('un',v==null&&demo==null);{const x=(demo??lv??v??2)/4;if(lv==null)sl.style.setProperty('--x',x);sl.style.setProperty('--cx',x)};$('#ans').textContent=demo!=null?A[Math.round(demo)]:v==null?'Slide to answer':A[v];nx.disabled=v==null;const e=demo??lv??v;$('.ends').style.setProperty('--x',(e??2)/4);$('.ends').children[0].classList.toggle('aside',e!=null&&e<.85);$('.ends').children[1].classList.toggle('aside',e!=null&&e>3.15);$('.ends').children[0].classList.toggle('hot',e!=null&&e<.5);$('.ends').children[1].classList.toggle('hot',e!=null&&e>3.5)}
 // Shows once, before the first answer: the handle glides to both ends by itself.
@@ -207,10 +207,10 @@ function showQ(still){unfin();tint();lap(st.q);words($('#qt'),Q[st.q][1]);if(sti
  // A short pause so that a second tap cannot answer the next question by mistake
  sl.classList.add('lock');setTimeout(()=>sl.classList.remove('lock'),LOCK);kick(.55);paint();if(!st.q&&st.a[0]==null)teach()}
 const fillStop=()=>nx.firstChild.getAnimations().forEach(a=>a.cancel());
-async function turn(d){clearTimeout(auto);fillStop();if(turning)return;turning=true;sl.classList.add('lock');if(!calm)await $('#qt').animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:`translateY(${-18*d}px)`,filter:'blur(8px)'}],{duration:240,easing:'ease-in'}).finished;turning=false;if(st.s!=='q')return;st.q+=d;showQ()}
+async function turn(d){clearTimeout(auto);fillStop();if(turning)return;turning=true;sl.classList.add('lock');if(!calm)await $('#qt').animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:`translateY(${-18*d}px)`,filter:'blur(8px)'}],{duration:190,easing:'ease-in'}).finished;turning=false;if(st.s!=='q')return;st.q+=d;showQ()}
 // The last answer is in: the bar completes, and the drop takes the whole screen
 function finale(){clearTimeout(auto);fillStop();st.fin=true;lap(-1);if(st.t0){st.tt=Math.round((Date.now()-st.t0)/1000);st.t0=0}bar4();keep('Finished',{...soFar(),scores:scores()});setTimeout(()=>{if(st.s==='q'&&st.fin&&!fl)flood(WAVE[Q.length-1],()=>go('result'),true)},calm?0:420)}
-function next(){if(st.a[st.q]==null||turning||fl||st.fin)return;if(st.q===Q.length-1)return finale();const w=WAVE[st.q];if(w){lap(-1);flood(w,()=>{if(st.s!=='q')return;if(st.q<Q.length-1){st.q++;showQ(true)}else go('result')})}else if(st.q<Q.length-1)turn(1);else go('result')}
+function next(){if(st.a[st.q]==null||turning||fl||st.fin)return;if(st.q===Q.length-1)return finale();clearTimeout(auto);bar4(1);const w=WAVE[st.q];if(w){lap(-1);flood(w,()=>{if(st.s!=='q')return;if(st.q<Q.length-1){st.q++;showQ(true)}else go('result')})}else if(st.q<Q.length-1)turn(1);else go('result')}
 function answer(v){st.taught=true;spot('');st.a[st.q]=v;drag=null;paint();kick(.8);clearTimeout(auto);fillStop();{nx.firstChild.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:AUTO,easing:'linear'});auto=setTimeout(next,AUTO+20)}}
 // While a finger is down, a white circle rides on the line exactly under it, and the slider follows just below. The words change only as the circle passes each point.
 const under=ev=>{const r=rg.getBoundingClientRect();return Math.min(4,Math.max(0,((ev.clientX-r.left)/r.width-.05)/.9*4))};let ownMove=false;
