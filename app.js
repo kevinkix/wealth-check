@@ -1,6 +1,6 @@
-import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2612291905';
-import {save,leaving,SAVING} from './save.js?v=2612291905';
-import {makeOrb,PAL,palette} from './orb.js?v=2612291905';
+import {W,Q,A,VIDEO,WHATSAPP} from './content.js?v=2701021320';
+import {save,leaving,SAVING} from './save.js?v=2701021320';
+import {makeOrb,PAL,palette} from './orb.js?v=2701021320';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app=$('#app');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,lerp=(a,b,k)=>a+(b-a)*k,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ease='cubic-bezier(.16,1,.3,1)',spring='cubic-bezier(.2,1.5,.4,1)',play='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2v11.6c0 .7.8 1.1 1.4.7l8.9-5.8c.5-.3.5-1.1 0-1.4L2.4.5C1.8.1 1 .5 1 1.2z"/></svg>';
@@ -32,7 +32,7 @@ async function load(){const pics=['gyfpune.svg','srmd.svg','him.webp'],jobs=[];
  $$('.scene img').forEach(i=>i.decode?.().catch(()=>{}));
  jobs.push(cap(document.fonts.load('500 20px Outfit'),4000));
  jobs.push(cap((async()=>{orb=makeOrb($('#gl'));size();orb?.frame(.016)})(),8000));
- jobs.push(cap((async()=>{const m=await import('./stage.js?v=2612291905');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
+ jobs.push(cap((async()=>{const m=await import('./stage.js?v=2701021320');stage=await m.makeStage($('#stage'),'img/gol.svg');size();stage.S.kind=st.o.open;stage.warm()})().catch(e=>{console.error(e);app.classList.add('no3d')}),20000));
  await Promise.all(jobs);rest();if(!stage)app.classList.add('no3d');tick();while(shown<.985)await wait(40)}
 
 /* ---------- Layout: the page tells the 3D where to be ---------- */
@@ -52,7 +52,7 @@ function aimOrb(){const L=live(),el=$('section.on .slot');if(!L)return;const T=L
   T.s=m==='q'&&st.fin?.8:0;T.l=m==='q'&&st.fin?1:0;if(m==='q'){T.r=h*(.46+.56*e);T.r=Math.min(T.r,(b.h+8*u)/2.2);T.y=Math.max(b.y-9*u*e,b.y-b.h/2+T.r*1.10-7*u)}if(m==='hello'){T.r=Math.min(h*.93,b.w*.30);T.y=b.y+b.h/2-T.r*.985+5*u}
   if(m==='q'&&st.fin)T.pal='ivory'}
  else{const c=col==='sunrise'?null:palette(col,v==null?.5:e);T.r=z*(m==='hello'?.74:.86);T.ink=c?[c[2],c[1],c[3],c[0],c[4],c[1]].map(x=>x.map(y=>Math.min(.97,y))):INKS}}
-async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2612291905');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
+async function look(k){st.o.look=k;app.dataset.look=k;if(k==='ink'&&!ink){const m=await import('./ink.js?v=2701021320');INKS=m.INKS;ink=m.makeInk($('#gl2'));size()}
  if(k!=='glass')await Promise.race([document.fonts.load('500 30px "Bodoni Moda"'),wait(3000)]).catch(()=>{})}
 // The words stand behind the drop, like the clock on an iPhone wallpaper: they are cut along its live outline
 const hole=(el,L,pad)=>{const a=app.getBoundingClientRect(),b=el.getBoundingClientRect(),k=1/dims.s,ox=(L.N.x+(L.N.lx||0))*k+a.left-b.left,oy=(L.N.y+(L.N.ly||0))*k+a.top-b.top;let p='';for(let i=0;i<=72;i++){const g=i/72*TAU,r=L.edge(g)*k+pad;p+=`,${(ox+Math.sin(g)*r).toFixed(1)}px ${(oy-Math.cos(g)*r).toFixed(1)}px`}return`polygon(evenodd,-400px -400px,3000px -400px,3000px 3000px,-400px 3000px,-400px -400px${p},-400px -400px)`};
@@ -62,7 +62,7 @@ function behind(){const L=live();if(st.o.look!=='glass'||!L){cut(null);dim(fl?$(
  const el=st.s==='q'?$('#qt'):st.s==='details'?$('[data-s=details] h1'):null;if(!el){cut(null);return}const r=rect(el),R=L.N.r*1.16;cut(L.N.y-R<r.y+r.h/2+4&&L.N.y+R>r.y-r.h/2-4?el:null,L)}
 
 /* ---------- Water moment: a short breath between questions ---------- */
-let fl=null;const WAVE={4:'Analysing your choices',9:'Decoding your priorities',14:'Connecting your six wealths',[Q.length-1]:'Calculating your real net worth'},EXP=720,BACK=880;let HOLD=1500;
+let fl=null;const WAVE={5:'Analysing your choices',11:'Connecting your six wealths',[Q.length-1]:'Calculating your real net worth'},EXP=720,BACK=880;let HOLD=1500;
 // Words appear softly on the water, letter by letter, and then stay still
 function floatWords(txt,dots,from){const w=$('#flw');w.textContent='';w.setAttribute('aria-label',txt);txt.split(' ').forEach((t,i)=>{if(i)w.append(' ');const o=document.createElement('span');o.setAttribute('aria-hidden','true');[...t].forEach(ch=>{const e=document.createElement('span');e.textContent=ch;o.append(e)});w.append(o)});
  if(dots)w.insertAdjacentHTML('beforeend',`<div class="sd" aria-hidden="true">${W.map((x,i)=>`<i style="--c:${x.c};animation-delay:${i*.13}s"></i>`).join('')}</div>`);const L=[...w.querySelectorAll('span span,.sd i')];
@@ -190,10 +190,10 @@ $('#fd').onsubmit=e=>{e.preventDefault();const bad=!$('#nm').value.trim()?['nm',
 $('#wa').onclick=()=>{keep(null,{wa:true});const n=$('#nm').value.trim().split(' ')[0];$('#dh').textContent=n?`Welcome to the Alliance, ${n}`:'Welcome to the Alliance';$('#de').textContent=WHATSAPP?'See you in the group.':'The WhatsApp link will be added here soon.';setTimeout(()=>go('done'),WHATSAPP?500:120)};
 
 /* ---------- Questions ---------- */
-var auto=0;const sl=$('#sl'),rg=$('#rg'),nx=$('#nx'),AUTO=2400,LOCK=750;let teachId=0,held=false,turning=false;
-// The bar has four parts. A part is full when its last question is answered, and that is when the water comes.
+var auto=0;const sl=$('#sl'),rg=$('#rg'),nx=$('#nx'),AUTO=2400,LOCK=420;let teachId=0,held=false,turning=false;
+// The bar has one part for every six questions. A part is full when its last question is answered, and that is when the water comes.
 const segs=$$('#prog u');let full=0;
-function bar4(){const n=Math.min(st.q+(st.a[st.q]==null?0:1),st.fin?Q.length:Q.length-1),per=Q.length/4,now=Math.floor(n/per);segs.forEach((e,i)=>e.style.transform=`scaleX(${Math.min(1,Math.max(0,(n-i*per)/per))})`);$('#num').textContent=Math.round(n/Q.length*100)+'%';
+function bar4(){const n=Math.min(st.q+(st.a[st.q]==null?0:1),st.fin?Q.length:Q.length-1),per=Q.length/segs.length,now=Math.floor(n/per);segs.forEach((e,i)=>e.style.transform=`scaleX(${Math.min(1,Math.max(0,(n-i*per)/per))})`);$('#num').textContent=Math.round(n/Q.length*100)+'%';
  if(now>full&&!calm&&n%per===0)segs[now-1].parentNode.animate([{transform:'none',filter:'none'},{transform:'scaleY(2.1)',filter:'brightness(1.5)',offset:.4},{transform:'none',filter:'none'}],{duration:700,delay:380,easing:'ease-out'});full=now}
 function paint(){bar4();const v=drag??st.a[st.q];sl.classList.toggle('un',v==null&&demo==null);{const x=(demo??lv??v??2)/4;if(lv==null)sl.style.setProperty('--x',x);sl.style.setProperty('--cx',x)};$('#ans').textContent=demo!=null?A[Math.round(demo)]:v==null?'Slide to answer':A[v];nx.disabled=v==null;const e=demo??lv??v;$('.ends').style.setProperty('--x',(e??2)/4);$('.ends').children[0].classList.toggle('aside',e!=null&&e<.85);$('.ends').children[1].classList.toggle('aside',e!=null&&e>3.15);$('.ends').children[0].classList.toggle('hot',e!=null&&e<.5);$('.ends').children[1].classList.toggle('hot',e!=null&&e>3.5)}
 // Shows once, before the first answer: the handle glides to both ends by itself.
@@ -224,7 +224,7 @@ rg.addEventListener('pointermove',ev=>{if(held){ownMove=true;slideTo(under(ev))}
 rg.addEventListener('input',()=>{const v=+rg.value;if(demo!=null)stopTeach();if(held){if(!ownMove)slideTo(v)}else{st.a[st.q]=v;paint()}});
 // On release the circle settles into the nearest point with one soft ring
 function land(){if(calm)return;const[b,r]=$$('.bl');b.animate([{transform:'scale(1)'},{transform:'scale(1.16)',offset:.3,easing:'ease-in-out'},{transform:'scale(.42)'}],{duration:300,easing:'ease-out'});r.animate([{transform:'scale(.6)',opacity:.85},{transform:'scale(2.3)',opacity:0}],{duration:460,delay:60,easing:'cubic-bezier(.15,.7,.3,1)',fill:'backwards'})}
-addEventListener('pointerup',()=>{if(!held)return;const v=drag??+rg.value;held=false;lv=null;sl.classList.remove('dn');if(st.s==='q'){rg.value=v;answer(v);land()}});
+addEventListener('pointerup',()=>{if(!held)return;let v=drag??+rg.value;/* a plain tap on the resting slider, or on the words above it, is a Neutral answer */if(!ownMove&&st.a[st.q]==null&&lv!=null&&Math.abs(lv-2)<.64)v=2;held=false;lv=null;sl.classList.remove('dn');if(st.s==='q'){rg.value=v;answer(v);land()}});
 addEventListener('pointercancel',()=>{if(!held)return;held=false;drag=lv=null;sl.classList.remove('dn');paint()});
 nx.onclick=next;$('#qb').onclick=()=>{if(fl||st.fin)return;st.q?turn(-1):go('details')};
 

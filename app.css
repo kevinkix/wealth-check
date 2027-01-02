@@ -206,3 +206,9 @@ form{margin-top:calc(var(--u)*16)}.f{display:flex;flex-direction:column;flex:1;m
 .tc2 b{font-size:min(calc(var(--u)*18.5),4.45cqw)}.lead2 b{font-size:min(calc(var(--u)*19.5),4.7cqw)}.wa b{font-size:min(calc(var(--u)*18.5),4.45cqw)}.tc2 small,.wa small{font-size:min(max(12.5px,calc(var(--u)*13.5)),3.3cqw)}
 /* A soft gradient inside each colour, from deeper to brighter. The orange starts from a warm red-orange, so it never reads as gold. */
 .z0{--zd:#d23c66}.z1{--zd:#ee5f2b}.z2{--zd:#17a37f}
+
+/* The two doors on the title page are twins: same blue, same size */
+.tc2{height:max(62px,calc(var(--u)*74));background:linear-gradient(#24409c,#1a2f7c);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 calc(var(--u)*8) calc(var(--u)*26) rgba(4,5,18,.38)}
+.tc2 b{font-size:min(calc(var(--u)*19),4.6cqw)}.tc2 small{opacity:.84}
+/* The touch area also covers the answer words above the line */
+.sl input{top:calc(var(--u)*-34);height:auto;bottom:calc(var(--u)*-8);height:calc(100% + var(--u)*42)}
