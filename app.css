@@ -218,3 +218,6 @@ form{margin-top:calc(var(--u)*16)}.f{display:flex;flex-direction:column;flex:1;m
 
 /* "presents" closes the first scene */
 .scene .pres{margin:calc(var(--u)*16) 0 0;font-size:calc(var(--u)*21);font-weight:400}.scene .flame{width:calc(var(--u)*92)}.scene .srmd{font-size:calc(var(--u)*31);margin-bottom:calc(var(--u)*16)}.scene .gyf{width:calc(var(--u)*192)}
+
+/* Same blue family and same size, but the test is a clearly lighter blue, so the eye goes there first */
+.tc2.first{background:linear-gradient(#5577ea,#3b5bd0);box-shadow:0 calc(var(--u)*8) calc(var(--u)*30) rgba(70,105,240,.42)}.tc2.first small{opacity:.95}
